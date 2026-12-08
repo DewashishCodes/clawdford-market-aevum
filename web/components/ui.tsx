@@ -3,21 +3,21 @@ import { short } from "@/lib/format";
 
 export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "accent" | "good" | "bad" | "warn" }) {
   const tones = {
-    neutral: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
-    accent: "bg-accent-soft text-accent-strong",
-    good: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
-    bad: "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300",
-    warn: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+    neutral: "border-ink text-ink",
+    accent: "border-ink bg-ink text-board",
+    good: "border-signal bg-signal text-white",
+    bad: "border-stamp text-stamp",
+    warn: "border-amber-700 text-amber-800",
   };
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${tones[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center border-2 px-2 py-0.5 font-mono text-xs font-semibold uppercase ${tones[tone]}`}>{children}</span>;
 }
 
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
   return (
-    <div className="card">
-      <div className="label">{label}</div>
-      <div className="text-2xl font-semibold tabular-nums">{value}</div>
-      {hint && <div className="mt-1 text-xs text-zinc-500">{hint}</div>}
+    <div className="bg-ink px-5 py-4 text-board">
+      <div className="font-mono text-xs uppercase text-white">{label}</div>
+      <div className="font-mono text-2xl font-semibold tabular-nums">{value}</div>
+      {hint && <div className="mt-1 font-mono text-xs text-zinc-300">{hint}</div>}
     </div>
   );
 }
@@ -25,9 +25,9 @@ export function Stat({ label, value, hint }: { label: string; value: ReactNode; 
 /** Explorer link when the chain has one, else the shortened hash. */
 export function TxLink({ hash, explorer, kind = "tx" }: { hash?: string; explorer?: string; kind?: "tx" | "address" }) {
   if (!hash) return null;
-  if (!explorer) return <span className="mono text-zinc-500">{short(hash)}</span>;
+  if (!explorer) return <span className="mono text-zinc-600">{short(hash)}</span>;
   return (
-    <a className="mono text-accent hover:underline" href={`${explorer}/${kind}/${hash}`} target="_blank" rel="noreferrer">
+    <a className="mono underline decoration-board decoration-2 underline-offset-2 hover:bg-board" href={`${explorer}/${kind}/${hash}`} target="_blank" rel="noreferrer">
       {short(hash)}
     </a>
   );
@@ -40,24 +40,29 @@ export function CopBadge({ cop }: { cop: "ok" | "mismatch" | "no_card" }) {
 }
 
 export function Stars({ average, count }: { average: number; count: number }) {
-  if (!count) return <span className="text-xs text-zinc-500">Unrated</span>;
+  if (!count) return <span className="font-mono text-xs text-zinc-600">Unrated</span>;
   return (
-    <span className="text-xs text-zinc-600 dark:text-zinc-400">
-      <span className="text-amber-500">{"★".repeat(Math.round(average))}</span> {average.toFixed(2)} ({count})
+    <span className="font-mono text-xs text-zinc-700">
+      <span className="text-amber-600">{"★".repeat(Math.round(average))}</span> {average.toFixed(2)} ({count})
     </span>
   );
 }
 
+/** Cap meter with four states: slack, ok, near (over 75%) and hit (100%). */
 export function Bar({ used, cap, label }: { used: bigint; cap: bigint; label: string }) {
   const pct = cap === 0n ? 0 : Number((used * 1000n) / cap) / 10;
+  const state = pct >= 100 ? "hit" : pct > 75 ? "near" : pct > 0 ? "ok" : "slack";
+  const fill = { slack: "bg-zinc-400", ok: "bg-ink", near: "bg-amber-600", hit: "bg-stamp" }[state];
   return (
     <div>
-      <div className="mb-1 flex justify-between text-xs text-zinc-500">
-        <span>{label}</span>
-        <span className="tabular-nums">{pct.toFixed(1)}%</span>
+      <div className="mb-1 flex justify-between font-mono text-xs">
+        <span className="uppercase">{label}</span>
+        <span className="tabular-nums">
+          {pct.toFixed(1)}%{state === "hit" ? " · cap reached" : state === "near" ? " · near cap" : ""}
+        </span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
-        <div className={`h-full ${pct > 90 ? "bg-red-500" : "bg-accent"}`} style={{ width: `${Math.min(pct, 100)}%` }} />
+      <div className="h-3 border-2 border-ink bg-white" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+        <div className={`h-full ${fill}`} style={{ width: `${Math.min(pct, 100)}%` }} />
       </div>
     </div>
   );
@@ -65,9 +70,33 @@ export function Bar({ used, cap, label }: { used: bigint; cap: bigint; label: st
 
 export function PageTitle({ title, sub }: { title: string; sub?: string }) {
   return (
-    <div className="mb-6">
-      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-      {sub && <p className="mt-1 text-sm text-zinc-500">{sub}</p>}
+    <div className="mb-8 border-b-[6px] border-ink pb-3">
+      <h1 className="sign text-5xl sm:text-6xl">{title}</h1>
+      {sub && <p className="mt-2 max-w-3xl text-lg">{sub}</p>}
+    </div>
+  );
+}
+
+/** Station nameboard: Devanagari line, the name, and a station code box. */
+export function Nameboard() {
+  return (
+    <div className="flex flex-col items-center">
+      <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-end gap-6 border-[10px] border-ink bg-board px-6 py-5 sm:px-10 sm:py-7">
+        <div>
+          <div lang="mr" className="font-deva text-2xl leading-tight font-bold sm:text-4xl">
+            क्लॉडफर्ड मार्केट
+          </div>
+          <h1 className="sign mt-1 text-[clamp(3rem,10vw,8.25rem)] leading-[0.9]">Clawdford Market</h1>
+        </div>
+        <div className="hidden border-4 border-ink px-3 py-2 text-center sm:block">
+          <div className="sign text-4xl">CFM</div>
+          <div className="sign mt-1 text-xs tracking-widest">Aevum 44005</div>
+        </div>
+      </div>
+      <div className="flex w-3/4 justify-between" aria-hidden="true">
+        <span className="h-9 w-4 bg-ink" />
+        <span className="h-9 w-4 bg-ink" />
+      </div>
     </div>
   );
 }
