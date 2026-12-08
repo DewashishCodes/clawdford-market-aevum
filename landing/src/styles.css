@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+
+/* Season Pass tokens, shared with web/app/globals.css (D24). */
+@theme {
+  --color-board: #f6c700;
+  --color-ink: #111111;
+  --color-ticket: #f2f3f1;
+  --color-signal: #1f7a3d;
+  --color-stamp: #9a2b2b;
+  --color-rail: #2a2a2a;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-sign: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --font-deva: "Noto Sans Devanagari", sans-serif;
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ticket);
+  color: var(--color-ink);
+}
+body {
+  @apply font-sans antialiased;
+}
+:focus-visible {
+  outline: 3px solid var(--color-board);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--color-ink);
+}
+
+/* Named text styles (landing page design skill B1), on the brand's signage face. */
+.heading-1 { @apply font-sign text-6xl font-bold uppercase tracking-wide; text-wrap: balance; }
+.heading-2 { @apply font-sign text-5xl font-bold uppercase tracking-wide; text-wrap: balance; }
+.heading-3 { @apply font-sign text-4xl font-bold uppercase tracking-wide; text-wrap: balance; }
+.heading-4 { @apply font-sign text-3xl font-semibold uppercase tracking-wide; text-wrap: balance; }
+.heading-5 { @apply font-sign text-2xl font-semibold uppercase tracking-wide; text-wrap: balance; }
+.title-2 { @apply text-lg font-medium; }
+.title-3 { @apply text-base font-medium; }
+.body-1 { @apply text-base font-semibold; text-wrap: pretty; }
+.body-3 { @apply text-base font-normal; text-wrap: pretty; }
+.body-1-lg { @apply text-lg font-medium; text-wrap: pretty; }
+.body-6 { @apply text-sm font-normal; text-wrap: pretty; }
+.caption-3 { @apply font-mono text-xs font-medium uppercase tracking-widest; }
+.caption-5 { @apply text-xs font-normal; }
+.button-md { @apply font-sign text-base font-bold uppercase tracking-wider; }
+.button-sm { @apply font-sign text-sm font-bold uppercase tracking-wider; }
+
+@media (min-width: 768px) {
+  .heading-1 { @apply text-8xl; }
+  .heading-2 { @apply text-6xl; }
+}
+
+/* Buttons: 8px by 12px padding minimum (B2), full state set (B9). */
+.btn {
+  @apply font-sign text-base font-bold uppercase tracking-wider inline-flex items-center gap-2 border-2 border-ink px-6 py-3 transition-[transform,background-color,color] duration-300;
+  transition-timing-function: var(--ease-base);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px) scale(0.98); }
+.btn-board { @apply bg-board text-ink; }
+.btn-board:hover { @apply bg-ink text-board; }
+.btn-ghost { @apply bg-transparent text-ink; }
+.btn-ghost:hover { @apply bg-ink text-ticket; }
+
+/* The station nameboard (same as the web app). */
+.nameboard { @apply border-[10px] border-ink bg-board; }
+
+/* LED board: the black panel the pixel art lives on. */
+.led {
+  @apply border-4 border-ink bg-[#111111];
+  box-shadow: inset 0 0 0 4px #2a2a2a;
+}
+.pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* Ticket edge with punched holes. */
+.perf {
+  background: var(--color-board) radial-gradient(circle at 8px 8px, var(--color-ticket) 5px, transparent 5.5px) 0 0 / 16px 16px repeat-y;
+}
+
+/* Scroll reveal (B7): rise 32px and fade in once. */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--ease-base), transform 700ms var(--ease-base); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Tagline reveal (B11): each word lights from muted to full ink in reading order. */
+.tagline .w { color: rgb(17 17 17 / 0.28); transition: color 500ms var(--ease-base); }
+.tagline .w.on { color: var(--color-ink); }
+
+/* Route line of the scroll story: stops light up as chapters pass. */
+.stop { @apply size-4 border-2 border-ink bg-ticket transition-[background-color,transform] duration-500; transition-timing-function: var(--ease-base); }
+.stop.on { @apply bg-board; transform: scale(1.25); }
+.chapter-copy { transition: opacity 500ms var(--ease-base), transform 500ms var(--ease-base); }
+.chapter-copy.out { opacity: 0; transform: translateY(24px); pointer-events: none; }
+
+/* Mobile menu (B7): full height panel, links arrive in reading order. */
+.menu { transition: opacity 500ms var(--ease-base), visibility 500ms; }
+.menu:not(.open) { opacity: 0; visibility: hidden; }
+.menu a { opacity: 0; transform: translateY(24px); transition: opacity 500ms var(--ease-base), transform 500ms var(--ease-base); }
+.menu.open a { opacity: 1; transform: none; }
+.burger span { transition: transform 500ms var(--ease-base), opacity 300ms var(--ease-base); }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+details summary::-webkit-details-marker { display: none; }
+details[open] .plus { transform: rotate(45deg); }
+.plus { transition: transform 500ms var(--ease-base); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .reveal.in { opacity: 1; transform: none; transition: none; }
+  .tagline .w { color: var(--color-ink); transition: none; }
+  .btn, .stop, .chapter-copy, .menu, .menu a, .burger span, .plus { transition: opacity 200ms linear; transform: none !important; }
+}
+
+/* Arrival: text placed on the blank yellow board in the video's final frame (x 32.4 to 67.6%, y 30.3 to 68.1%). */
+/* a 16:9 box that always covers the viewport, so the board overlay stays on the board */
+.arrival { container-type: inline-size; width: max(100vw, calc(100svh * 16 / 9)); }
+.board-text { left: 32.4%; top: 30.3%; width: 35.2%; height: 37.8%; color: var(--color-ink); opacity: 0; transition: opacity 900ms var(--ease-base); }
+.board-text { transform: translateY(5%) scale(0.83); }
+/* at 2.0 s into arrival.mp4 the board is 83% of its final size; it settles by about 5 s */
+.board-text.on { opacity: 1; transform: none; transition: opacity 900ms var(--ease-base), transform 3200ms cubic-bezier(0.3, 0.6, 0.5, 1); }
+/* Board contents, sized in cqw of the video box so they scale with the board */
+.board-text { padding: 1.5cqw 2cqw; }
+.bt-top { font-size: 0.9cqw; padding-bottom: 0.7cqw; border-bottom: 0.3cqw solid var(--color-ink); }
+.bt-code { font-size: 1.3cqw; line-height: 1; padding: 0.25cqw 0.6cqw; background: var(--color-ink); color: var(--color-board); letter-spacing: 0.1em; }
+.bt-head { font-size: 3cqw; margin-top: 1.3cqw; }
+.bt-chips { gap: 0.6cqw; margin-top: 1.2cqw; font-size: 0.8cqw; }
+.bt-chips li { border: 0.15cqw solid var(--color-ink); padding: 0.3cqw 0.6cqw; }
+.bt-foot { font-size: 0.9cqw; gap: 0.7cqw; position: absolute; left: 2cqw; bottom: 1.5cqw; }
+.bt-foot img { height: 1.4cqw; width: auto; }
+.bt-chips li.bt-arrow { font-size: 1cqw; margin-left: auto; border-color: var(--color-ink); background: var(--color-ink); color: var(--color-board); }
+.board-text canvas { right: 2cqw; height: 6.2cqw; width: auto; }
+/* Enamel-sign wear over the video's flat yellow: scratches, grain, vertical weathering, grime toward the edges, corner rivets,
+   and a soft sheen. Plain alpha layers (no blend modes) so it still works inside the fading .board-text. */
+.board-text::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240' preserveAspectRatio='none'%3E%3Cpath d='M249 178Q249 210 245 236' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.42' fill='none'/%3E%3Cpath d='M186 226Q206 236 231 246' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='0.57' fill='none'/%3E%3Cpath d='M218 138Q221 140 228 135' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.94' fill='none'/%3E%3Cpath d='M64 191Q63 196 68 209' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='1.01' fill='none'/%3E%3Cpath d='M84 52Q114 68 148 77' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.78' fill='none'/%3E%3Cpath d='M271 49Q307 59 336 62' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='0.61' fill='none'/%3E%3Cpath d='M144 40Q150 47 158 53' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.4' fill='none'/%3E%3Cpath d='M271 81Q285 84 298 90' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='0.74' fill='none'/%3E%3Cpath d='M282 14Q314 1 343 -18' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.41' fill='none'/%3E%3Cpath d='M315 88Q328 100 349 117' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='1.07' fill='none'/%3E%3Cpath d='M79 181Q107 194 138 210' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.77' fill='none'/%3E%3Cpath d='M310 26Q339 30 363 42' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='1.06' fill='none'/%3E%3Cpath d='M36 82Q34 108 34 128' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.78' fill='none'/%3E%3Cpath d='M125 76Q132 73 144 68' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='1.1' fill='none'/%3E%3Cpath d='M65 12Q98 11 134 14' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.82' fill='none'/%3E%3Cpath d='M331 109Q347 118 356 134' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='0.75' fill='none'/%3E%3Cpath d='M335 31Q361 45 384 55' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.47' fill='none'/%3E%3Cpath d='M174 36Q203 34 233 23' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='1.0' fill='none'/%3E%3Cpath d='M390 109Q393 127 396 148' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.68' fill='none'/%3E%3Cpath d='M59 90Q91 106 121 121' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='0.64' fill='none'/%3E%3Cpath d='M36 65Q61 78 89 86' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.94' fill='none'/%3E%3Cpath d='M278 159Q293 182 305 208' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='0.74' fill='none'/%3E%3Cpath d='M308 166Q322 172 333 178' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='0.41' fill='none'/%3E%3Cpath d='M219 60Q246 60 269 58' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='0.96' fill='none'/%3E%3Cpath d='M139 155Q139 184 141 209' stroke='rgba%2860%2C40%2C0%2C0.35%29' stroke-width='1.01' fill='none'/%3E%3Cpath d='M275 234Q309 232 343 235' stroke='rgba%28255%2C248%2C220%2C0.5%29' stroke-width='0.99' fill='none'/%3E%3C/svg%3E"),
+    linear-gradient(112deg, transparent 30%, rgb(255 255 255 / 0.16) 40%, transparent 52%),
+    radial-gradient(circle at 0.9cqw 0.9cqw, #3a2e10 0.28cqw, transparent 0.34cqw),
+    radial-gradient(circle at calc(100% - 0.9cqw) 0.9cqw, #3a2e10 0.28cqw, transparent 0.34cqw),
+    radial-gradient(circle at 0.9cqw calc(100% - 0.9cqw), #3a2e10 0.28cqw, transparent 0.34cqw),
+    radial-gradient(circle at calc(100% - 0.9cqw) calc(100% - 0.9cqw), #3a2e10 0.28cqw, transparent 0.34cqw),
+    radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgb(92 58 0 / 0.32) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.3' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.02 0.7 0 0 0 -0.33'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.17 0 0 0 0 0 1.3 0 0 0 -0.52'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 100% 100%, auto, auto, auto, auto, auto, auto, 100% 100%, 160px 160px;
+}
+.wordmark > span { grid-area: 1 / 1; transition: opacity 500ms var(--ease-base), transform 500ms var(--ease-base); }
+.wordmark .wm-mr { opacity: 0; transform: translateY(60%); }
+.wordmark.alt .wm-en { opacity: 0; transform: translateY(-60%); }
+.wordmark.alt .wm-mr { opacity: 1; transform: none; }
+#site-nav { transition: opacity 600ms var(--ease-base), transform 600ms var(--ease-base); }
+#site-nav.wait { opacity: 0; transform: translateY(-1rem); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .board-text { opacity: 1; transform: none; transition: none; } }
+
+/* Receipt trail: above section backgrounds, below section content (base layer, so sticky/absolute utilities win) */
+@layer base { main > section > * { position: relative; z-index: 2; } }
+.trail-perf { fill: none; stroke: var(--color-ink); stroke-width: 1.5; stroke-dasharray: 1 7; stroke-linecap: round; opacity: 0.35; }
+.entry { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--color-ink);
+  opacity: 0; transition: opacity 700ms var(--ease-base); }
+.entry.on { opacity: 1; }
+.entry.dark { fill: var(--color-ticket); }
+.e-kind { font-weight: 600; fill: var(--color-ink); }
+.entry.dark .e-kind { fill: var(--color-board); }
+.entry.refused .e-kind { fill: var(--color-stamp); }
+.e-amt { font-weight: 600; }
+.e-total { fill: var(--color-signal); font-weight: 600; }
+.e-tx { opacity: 0.55; text-transform: none; }
+.entry.total { font-size: 15px; }
+.entry.total .e-amt { fill: var(--color-signal); }
+@media (max-width: 640px) { .entry { font-size: 9px; letter-spacing: 0.02em; } .entry.total { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .entry { transition: none; } }
+/* the stop at the end of the trail: a bigger spinning coin that rides back to the arrival */
+#replay { translate: -50% -50%; display: grid; place-items: center; width: 56px; height: 56px; cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity 400ms var(--ease-base); }
+#replay.on, #replay:focus-visible { opacity: 1; pointer-events: auto; }
+#replay:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+.replay-coin { width: 56px; transition: transform 300ms var(--ease-base); }
+#replay:hover .replay-coin { transform: scale(1.15); }
+@media (prefers-reduced-motion: reduce) { .trail-coin { transition: none; animation: none; } }
+.replay-label { position: absolute; left: calc(100% + 4px); white-space: nowrap; }
+
+/* QDay coin: gold face, spin, QDay face, spin back. 44 frames of 20 px in public/brand/qcoin.png (pixel/toolkit/qcoin_set.py) */
+.qcoin { display: inline-block; flex: none; width: 1.75em; aspect-ratio: 1; image-rendering: pixelated;
+  background: url("/brand/qcoin.png") 0 0 / 4400% 100% no-repeat; animation: qcoin 3080ms steps(44, jump-none) infinite; }
+@keyframes qcoin { from { background-position: 0 0; } to { background-position: 100% 0; } }
+.bt-foot .qcoin { width: 2cqw; }
+@media (prefers-reduced-motion: reduce) { .qcoin { animation: none; } }
+
+/* ---------- Under the hood ---------- */
+[data-icon] { display: inline-flex; flex: none; }
+
+/* Sequence: four lifelines (columns at 12.5/37.5/62.5/87.5%), one row per hop. On phones it is a numbered list. */
+.hop { display: grid; grid-template-columns: 2rem 1fr; gap: 0.25rem 0.5rem; padding: 0.6rem 0; border-bottom: 1px dashed rgb(17 17 17 / 0.25); }
+.hop-n { grid-row: span 2; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+.hop-who { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+.hop-t { font-size: 13px; line-height: 1.35; }
+.hop-t code, .tools code, .stack code { font-family: var(--font-mono); font-size: 0.92em; }
+@media (min-width: 768px) {
+  .seq { background:
+    repeating-linear-gradient(to bottom, rgb(17 17 17 / 0.35) 0 4px, transparent 4px 9px) 12.5% 0 / 1.5px 100% no-repeat,
+    repeating-linear-gradient(to bottom, rgb(17 17 17 / 0.35) 0 4px, transparent 4px 9px) 37.5% 0 / 1.5px 100% no-repeat,
+    repeating-linear-gradient(to bottom, rgb(17 17 17 / 0.35) 0 4px, transparent 4px 9px) 62.5% 0 / 1.5px 100% no-repeat,
+    repeating-linear-gradient(to bottom, rgb(17 17 17 / 0.35) 0 4px, transparent 4px 9px) 87.5% 0 / 1.5px 100% no-repeat,
+    white; }
+  .seq-heads { grid-template-columns: repeat(4, 1fr); margin-bottom: 0.75rem; }
+  .seq-heads span { justify-self: center; background: var(--color-ink); color: var(--color-board); font-family: var(--font-mono);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.7rem; }
+  .hop { display: block; position: relative; height: 62px; padding: 0; border: 0; }
+  .hop-who { display: none; }
+  .hop-n { position: absolute; left: 1rem; top: 33px; }
+  .hop::before { content: ""; position: absolute; top: 42px; left: calc((var(--a) - 0.5) * 25%); width: calc((var(--b) - var(--a)) * 25%);
+    border-top: 2px solid var(--color-ink); }
+  .hop::after { content: ""; position: absolute; top: 37px; left: calc((var(--b) - 0.5) * 25% - 10px);
+    border: 6px solid transparent; border-left: 10px solid var(--color-ink); border-right: 0; }
+  .hop.back::after { left: calc((var(--a) - 0.5) * 25%); border-left: 0; border-right: 10px solid var(--color-ink); }
+  .hop-t { position: absolute; bottom: 24px; left: calc((var(--a) - 0.5) * 25% + 0.5rem); width: calc((var(--b) - var(--a)) * 25% - 1rem);
+    text-align: center; }
+  .hop.self { height: auto; padding: 0.5rem 0; }
+  .hop.self::before, .hop.self::after { display: none; }
+  .hop.self .hop-n { top: 50%; translate: 0 -50%; }
+  .hop.self .hop-t { position: relative; bottom: auto; display: block; left: max(2.75rem, calc((var(--a) - 1) * 25% + 0.5rem)); width: calc(25% - 3rem);
+    border: 2px solid var(--color-ink); background: var(--color-ticket); padding: 0.45rem 0.6rem; text-align: left; }
+  .hop.self.hot .hop-t { background: var(--color-board); }
+}
+
+/* The stack: one row per layer, chips with logos */
+.stack .layer { display: grid; gap: 0.75rem; padding: 1rem 1.25rem; background: white; border-bottom: 2px solid var(--color-ink); }
+.stack .layer:last-child { border-bottom: 0; }
+.stack .layer:nth-child(even) { background: var(--color-ticket); }
+@media (min-width: 768px) { .stack .layer { grid-template-columns: 8rem 1fr; align-items: center; } }
+.stack ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.stack li, .chip { display: inline-flex; align-items: center; gap: 0.45rem; border: 1.5px solid var(--color-ink); background: white;
+  padding: 0.35rem 0.7rem; font-size: 14px; font-weight: 500; }
+
+/* Contracts, bars, tools, rules */
+.contract { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.9rem; padding: 0.9rem 1.1rem; }
+.contract > [data-icon] svg { width: 1.5rem; height: 1.5rem; }
+.contract .qcoin { width: 1.5rem; }
+.contract a { font-family: var(--font-mono); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
+.contract a:hover { background: var(--color-board); }
+.bar { height: 12px; border: 2px solid var(--color-ink); background: var(--color-ticket); }
+.bar span { display: block; height: 100%; background: var(--color-board); border-right: 2px solid var(--color-ink); }
+.tools li { display: grid; grid-template-columns: auto 1fr; column-gap: 0.75rem; background: white; padding: 1rem 1.1rem; }
+.tools li > [data-icon] { grid-row: span 2; padding-top: 2px; }
+.tools li code { font-weight: 600; }
+.tools li p { font-size: 13px; margin-top: 0.2rem; }
+.rule { display: flex; gap: 0.75rem; border: 2px solid var(--color-ink); background: white; padding: 1rem; }
+.rule > [data-icon] { color: var(--color-signal); }
+.rule > [data-icon] svg { width: 1.5rem; height: 1.5rem; }
