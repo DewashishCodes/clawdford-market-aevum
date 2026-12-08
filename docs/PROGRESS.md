@@ -14,6 +14,13 @@ State on Nov 26: phases 0 to 9 merged, phase 10 done except hosting (not planned
 6. **Funds left** (Nov 26): deployer about 1.8 tUSD8 and 0.54 tQDAY; owner 0.2 tUSD8 in wallet plus about 0.69 in the vault, 0.039 tQDAY; seller's 2 tUSD8 is staked and it has earned about 0.3; facilitator about 0.3 tQDAY.
 7. Still open: PRD questions 1 to 3 in `docs/QDAY_NOTES.md`. The SDK e2e stream test failed once in six runs locally (5 second close window against the real clock); rerun if CI flakes there.
 
+## Season Pass redesign of the web app (Dec 8)
+
+- Picked from a round of five directions (and a round of calmer hybrids) published as a private options page: "Season Pass", after the Mumbai local's station nameboard, monthly season pass and fare chart. A season pass already is a scoped budget (class, validity, fare), so caps, categories, expiry and revoke map onto it.
+- Board yellow and ink on ticket white, square corners, Barlow Condensed signage, Barlow body, IBM Plex Mono for fares, a Marathi line on the nameboard (needs a native speaker's check). Light only.
+- Home: nameboard, hook, a season pass card that explains each cap and links to Wallet, live numbers, the fare chart and the latest receipts as tickets. Market is the fare chart with every fare on one shared log scale. Wallet shows revoked sessions as a CANCELLED stamp and cap meters with four states (slack, ok, near, hit). Other pages pick the look up from the shared classes.
+- `PRODUCT.md` at the root holds product context for design work (Impeccable skill).
+
 ## Static stall metadata on Aevum (Nov 26)
 
 - `market/44005/` holds the catalog and both agent cards; `pnpm --filter @clawdford/sellers repoint` pointed the 8 stalls and 2 identities at the GitHub copies (10 txs, seller gas only, D23). The web app on Aevum now shows stall names, descriptions and payee badges without a public sellers server. Tx list in `docs/demo-runs/2026-11-25-aevum.md`.

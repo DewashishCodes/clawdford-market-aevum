@@ -1,45 +1,89 @@
 @import "tailwindcss";
 
+/* Season Pass: the Mumbai local's station nameboard, season pass and fare chart.
+   Board yellow and ink on ticket white, square corners, condensed signage type,
+   mono for fares. Light only: dark: utilities apply under a .dark class we never set. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-accent: #0d9488;
-  --color-accent-strong: #0f766e;
-  --color-accent-soft: #ccfbf1;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  --color-board: #f6c700;
+  --color-ink: #111111;
+  --color-ticket: #f2f3f1;
+  --color-signal: #1f7a3d;
+  --color-stamp: #7a1f1f;
+  --color-accent: #111111;
+  --color-accent-strong: #111111;
+  --color-accent-soft: #f6c700;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-sign: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Consolas, monospace;
+  --font-deva: var(--font-noto-deva), sans-serif;
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-accent: #2dd4bf;
-    --color-accent-strong: #5eead4;
-    --color-accent-soft: #134e4a;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  @apply bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  @apply bg-ticket text-ink antialiased;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-board);
+  outline-offset: 2px;
 }
 
 .card {
-  @apply rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900;
+  @apply border-2 border-ink bg-white p-5;
 }
 
 .btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50 dark:text-zinc-950;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 border-[3px] border-ink bg-board px-5 py-2 font-sign text-lg font-extrabold uppercase tracking-wide text-ink transition hover:bg-ink hover:text-board disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium transition hover:border-accent hover:text-accent disabled:opacity-50 dark:border-zinc-700;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 border-[3px] border-ink bg-transparent px-5 py-2 font-sign text-lg font-extrabold uppercase tracking-wide text-ink transition hover:bg-ink hover:text-board disabled:opacity-50;
+}
+
+.btn-dark {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 border-[3px] border-ink bg-ink px-5 py-2 font-sign text-lg font-extrabold uppercase tracking-wide text-board transition hover:bg-board hover:text-ink;
 }
 
 .input {
-  @apply w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 dark:border-zinc-700 dark:bg-zinc-950;
+  @apply min-h-11 w-full border-2 border-ink bg-white px-3 py-2 text-base outline-none;
 }
 
 .label {
-  @apply mb-1 block text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400;
+  @apply mb-1 block font-mono text-xs font-medium uppercase text-zinc-700;
 }
 
 .mono {
   @apply font-mono text-xs;
+}
+
+.sign {
+  @apply font-sign font-extrabold uppercase leading-none tracking-wide;
+}
+
+/* Ticket edge: a yellow stub with punched holes, used by the season pass. */
+.perf {
+  background: var(--color-board) radial-gradient(circle at 8px 8px, var(--color-ticket) 5px, transparent 5.5px) 0 0 / 16px 16px repeat-y;
+}
+
+/* Section headings inside cards read as signage. */
+.card h2 {
+  @apply font-sign text-3xl font-extrabold uppercase leading-none tracking-wide;
+}
+
+.card h3 {
+  @apply font-sign text-xl font-bold uppercase tracking-wide;
 }

@@ -184,7 +184,7 @@ function NewSession({ refresh }: { refresh: () => void }) {
   return (
     <section className="card space-y-4">
       <div>
-        <h2 className="font-semibold">Give an agent a budget</h2>
+        <h2 className="font-semibold">Issue an agent pass</h2>
         <p className="text-sm text-zinc-500">Creates a session for a new agent key. The vault enforces every limit; you can revoke it instantly.</p>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -269,7 +269,7 @@ function Sessions({ owner, refresh }: { owner: Owner; refresh: () => void }) {
   if (owner.sessions.length === 0) return null;
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Agent sessions</h2>
+      <h2 className="sign text-4xl">Agent passes</h2>
       <Msg msg={msg} />
       {owner.sessions.map((s) => {
         const live = !s.revoked && s.expiry > now;
@@ -277,10 +277,10 @@ function Sessions({ owner, refresh }: { owner: Owner; refresh: () => void }) {
           <div key={s.sessionId} className="card space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <h3 className="font-semibold">Session {s.sessionId}</h3>
-              {s.revoked ? <Badge tone="bad">Revoked</Badge> : s.expiry <= now ? <Badge>Expired</Badge> : <Badge tone="good">Live</Badge>}
+              {s.revoked ? <span className="inline-block -rotate-6 border-[3px] border-stamp px-2 font-mono text-sm font-semibold text-stamp">CANCELLED</span> : s.expiry <= now ? <Badge>Expired</Badge> : <Badge tone="good">Live</Badge>}
               <span className="mono text-zinc-500">agent {s.agentKey}</span>
               {live && (
-                <button className="ml-auto rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50" disabled={!!busy} onClick={() => revoke(s.sessionId)}>
+                <button className="sign ml-auto min-h-11 border-[3px] border-stamp bg-stamp px-5 text-lg text-white hover:bg-white hover:text-stamp disabled:opacity-50" disabled={!!busy} onClick={() => revoke(s.sessionId)}>
                   {busy === `revoke-${s.sessionId}` ? "Revoking..." : "Revoke now"}
                 </button>
               )}
@@ -359,7 +359,7 @@ function Receipts({ owner, refresh }: { owner: Owner; refresh: () => void }) {
                 <>
                   <span className="text-xs text-zinc-500">rate</span>
                   {[1, 2, 3, 4, 5].map((n) => (
-                    <button key={n} className="rounded px-1.5 text-sm text-amber-500 hover:bg-amber-100 disabled:opacity-40 dark:hover:bg-amber-950" disabled={!!busy} onClick={() => rate(r.receiptId, n)} aria-label={`Rate ${n} of 5`}>
+                    <button key={n} className="rounded px-1.5 text-sm text-amber-600 hover:bg-amber-100 disabled:opacity-40 dark:hover:bg-amber-950" disabled={!!busy} onClick={() => rate(r.receiptId, n)} aria-label={`Rate ${n} of 5`}>
                       {n}★
                     </button>
                   ))}
