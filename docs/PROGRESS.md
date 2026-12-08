@@ -4,17 +4,52 @@ Newest first. One entry per phase (see `docs/PHASES.md`).
 
 ## Next session: start here
 
-State on Dec 8: phases 0 to 10 merged (hosting dropped, D23), onboarding, static metadata, the Season Pass redesign (D24) and loaders (D25) merged, PRs up to #21. Protocol and the 8 demo stalls are live on Aevum. Run record: `docs/demo-runs/2026-11-25-aevum.md`. **Next session is the submission (phase 11, branch `phase/11-submission`).**
+State on Dec 8 (end of day): everything is built and merged (PRs up to #28). Protocol and the 8 demo stalls are live on Aevum, `@clawdford/mcp@0.1.0` is on npm, the README is done, and the landing page is live at https://clawdford-market.pages.dev (works on phones). **Two jobs left: record the demo video, then submit on DoraHacks.** Work on branch `phase/11-submission`.
 
-Deadlines: feature freeze Dec 10, 12:00 IST; DoraHacks submission Dec 11 before 13:30 IST (08:00 UTC); Demo Day Dec 15, 11:30 IST (live 3 to 5 minutes if in the top 5, someone must be available).
+Deadlines: feature freeze Dec 10, 12:00 IST; DoraHacks submission Dec 11 before 13:30 IST (08:00 UTC), aim for Dec 10; Demo Day Dec 15, 11:30 IST (live 3 to 5 minutes if in the top 5, someone must be available).
 
-1. **Demo video, 3 to 5 minutes (required by DoraHacks).** Script outline in PRD section 13: hook, owner console (gasless deposit, create a pass), one prompt in Claude Code buying from six stalls while `/activity` updates, the Shady stall refused, a payment over the cap refused, Revoke and refund, close. Record on Aevum with the stack below, or on the fork with `pnpm --filter @clawdford/mcp dev-stack` if testnet funds are short. Use a production build of the web app for recording (`next build` then `next start`): dev mode pauses to compile each page.
-2. **DoraHacks BUIDL page.** Fields in `docs/QDAY_NOTES.md` (question 4): logo, name, one-liner, tags, team, Markdown description (problem, how it works, key features, tech stack, hackathon requirements), GitHub link and video link required, live URL optional. Track: Native AI Assistants. Draft the description from the README.
-3. **README:** done Dec 8 (banner, judges' guide, Mermaid diagrams, safety model, Aevum run highlights, screenshots; sources in `docs/assets/`). Still to add: the demo video link in the "For judges" table, and the landing page URL. Screenshots were taken from `next dev`; `next build` writes the same `web/.next`, so stop the dev server before a production build.
-4. **Landing page:** built in `landing/` (D26, entry below), live at https://clawdford-market.pages.dev (Cloudflare Pages project `clawdford-market`; redeploy with `pnpm --filter @clawdford/landing build` then `npx wrangler pages deploy landing/dist --project-name clawdford-market --branch main`). Put the URL on DoraHacks, and link to it from the web app if it fits. Decide whether the web app itself also gets a read-only deploy. A Marathi reader checks "क्लॉडफर्ड मार्केट" on the nameboard and in the landing nav.
-5. **Restart the Aevum stack** (from the repo root, keys from `.env`): `pnpm --filter @clawdford/facilitator start`, `pnpm --filter @clawdford/sellers start`, `CHAIN_ID=44005 FACILITATOR_URL=http://127.0.0.1:4020 pnpm --filter @clawdford/web dev`. Sessions 1 (revoked) and 2 (0.1 cap) have expired; for a new agent run `pnpm owner session --approve` from `mcp/` and use the printed `aevum-mcp-<id>.json`.
+### Job 1: demo video (3 to 5 minutes, required)
+
+Setup, from the repo root (keys in `.env`):
+
+1. Check funds first: `pnpm check-setup` (Nov 26 balances in item 6 below). If tUSD8 is short, record on the fork instead with `pnpm --filter @clawdford/mcp dev-stack` (writes `mcp/dev-mcp.json` and prints the web env line).
+2. Start the stack: `pnpm --filter @clawdford/facilitator start` and `pnpm --filter @clawdford/sellers start`.
+3. Web app as a production build (dev mode pauses to compile each page): stop any `next dev`, then `CHAIN_ID=44005 FACILITATOR_URL=http://127.0.0.1:4020 pnpm --filter @clawdford/web build` and the same env with `start`. Warm `/`, `/market`, `/activity`, `/wallet` with `curl` before recording.
+4. Fresh agent session: sessions 1 and 2 have expired. From `mcp/` run `pnpm owner session --approve` (or create the pass in the owner console on camera, beat 2) and start Claude Code with the printed `aevum-mcp-<id>.json` via `claude --mcp-config`.
+5. Do one dry run of the prompt before recording; reset by creating a new session.
+
+Shot list (PRD section 13, target about 4 minutes):
+
+| Beat | Time | On screen |
+|---|---|---|
+| Hook | 0:00 to 0:30 | Landing page arrival (train, board, Clawd waves) and the line "agents can't pay, and a wallet is dangerous" |
+| Owner console | 0:30 to 1:15 | `/wallet`: gasless deposit, create a pass with caps and a 2 h expiry, copy the session config |
+| One prompt | 1:15 to 2:45 | Claude Code: "Review this NDA and write a risk memo. Budget 1 tUSD8." Split screen with `/activity` filling in: dataset stream, case search, LexModel per token, skill license, judge, human review approved |
+| Shady stall | 2:45 to 3:15 | The agent refuses the Shady stall (payee mismatch) |
+| Over the cap | 3:15 to 3:45 | Ask for something over the per-call cap; the vault rejects it (`PerPaymentCapExceeded`) |
+| Revoke | 3:45 to 4:15 | Hit Revoke in `/wallet`; the next call fails; unused channel funds come back |
+| Close | 4:15 to 4:30 | One explorer link to a real tUSD8 payment, the landing URL, the npm line `npx -y @clawdford/mcp` |
+
+Then: upload to YouTube (unlisted is fine) or Loom, put the link in the README "For judges" table (replace `_link added before submission_`), and keep a local copy. Backup if the live run misbehaves: the recorded runs in `docs/demo-runs/2026-11-25-aevum.md` and `2026-11-25-fork.md` show the same flow with explorer links.
+
+### Job 2: DoraHacks BUIDL (Aevum Builder Challenge #1, track Native AI Assistants)
+
+Form fields (verified, `docs/QDAY_NOTES.md` question 4). Have these ready before opening the form:
+
+- Logo: `landing/public/apple-touch-icon.png` (square) or `favicon.png`; cover image `landing/public/og.png` or `docs/assets/banner.png`.
+- Name: Clawdford Market. One-liner: "AI agents buy AI services per request in tUSD8, on a budget they can never exceed." (the banner line; the landing headline is "Give your agent a budget, not a wallet").
+- Tags: AI agents, payments, x402, MCP, Aevum, QDay.
+- Markdown description: problem, how it works, key features, tech stack, hackathon requirements (Aevum use: addresses, explorer links, deploy block). Draft it from the README sections; save the draft as `docs/dorahacks.md` so it is in the repo.
+- Links: GitHub https://github.com/DewashishCodes/clawdford-market-aevum (required), the video (required), website https://clawdford-market.pages.dev, npm `@clawdford/mcp`.
+- Team info and contact: the owner fills these in on DoraHacks (account and personal details stay with the owner).
+
+After submitting: tick PRD section 14, add a PROGRESS entry with the BUIDL link, mark phase 11 done in `docs/PHASES.md`, merge `phase/11-submission`, and confirm someone is free on Dec 15 at 11:30 IST.
+
+### Reference
+
+5. **Landing page:** `landing/` (D26), Cloudflare Pages project `clawdford-market`. Redeploy: `pnpm --filter @clawdford/landing build` then `npx wrangler pages deploy landing/dist --project-name clawdford-market --branch main`. Optional: a Marathi reader checks "क्लॉडफर्ड मार्केट" on the nameboard and in the landing nav.
 6. **Funds left** (Nov 26, unchanged since): deployer about 1.8 tUSD8 and 0.54 tQDAY; owner 0.2 tUSD8 in wallet plus about 0.69 in the vault, 0.039 tQDAY; seller's 2 tUSD8 is staked and it has earned about 0.3; facilitator about 0.3 tQDAY.
-7. Known polish items, only if time allows: stall pages show the local seller endpoint (`http://127.0.0.1:4030/...`); refusal reasons on `/activity` are raw error names (`PerPaymentCapExceeded`); most stalls are unrated. Still open: PRD questions 1 to 3 in `docs/QDAY_NOTES.md`. The SDK e2e stream test failed once in six runs locally (5 second close window); rerun if CI flakes there.
+7. Known polish items, only if time allows before the freeze: stall pages show the local seller endpoint (`http://127.0.0.1:4030/...`); refusal reasons on `/activity` are raw error names (`PerPaymentCapExceeded`); most stalls are unrated. Still open: PRD questions 1 to 3 in `docs/QDAY_NOTES.md`. The SDK e2e stream test failed once in six runs locally (5 second close window); rerun if CI flakes there.
 8. Local only, not committed: `.claude/` holds the Impeccable design skill, its agents and its hooks (`settings.local.json`); `docs/assets/Train_pulling_into_station_2e765ef8.mp4` is the raw arrival video (the page ships a smaller copy).
 
 ## Landing page (Dec 8)
@@ -24,7 +59,7 @@ Deadlines: feature freeze Dec 10, 12:00 IST; DoraHacks submission Dec 11 before 
 - Scroll story: six pixel chapters (pass, station, market, shady stall, fare gate, home) scrubbed by scroll from sprite strips drawn with `landing/pixel/toolkit/market_sets.py` (vendored MyClawd toolkit). Other sprites: `hi_set.py` (Clawd's wave), `qcoin_set.py` (the spinning QDay Q coin).
 - Receipt trail: session 1 of the Aevum run written in the gaps between sections along a dotted route (`src/trail.ts`, `src/ledger.ts`).
 - Sections: hero, story, tagline, three riders, safety, Under the hood (an 11-hop sequence of a real payment, the four modes, the stack with brand logos, contracts with explorer links, coverage bars, the 10 MCP tools, Aevum's rules), proof, install, FAQ, Meet the developer, final call to action, GitHub star buttons in the nav, hero and final card.
-- Not yet: hosting, and a check on phone-sized screens.
+- Hosted on Cloudflare Pages (https://clawdford-market.pages.dev, PR #28) after a mobile pass (PR #27): buttons hidden on small screens stay hidden, and on portrait phones the arrival video zooms so the board fills the width.
 
 ## MCP published to npm (Dec 8)
 
