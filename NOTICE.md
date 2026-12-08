@@ -21,9 +21,23 @@ Clawdford Market is released under the MIT License (see `LICENSE`).
 | [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) | MIT | Web app styles |
 | [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped) (`@types/*`) | MIT | Type definitions |
 
+## Landing page (`landing/`)
+
+| Component | License | Use |
+|---|---|---|
+| [Vite](https://github.com/vitejs/vite) | MIT | Build |
+| [Phosphor Icons core](https://github.com/phosphor-icons/core) | MIT | Interface icons |
+| [Simple Icons](https://github.com/simple-icons/simple-icons) | CC0-1.0 | Company and tool logos in the tech section. The marks themselves are trademarks of their owners, shown only to name the tools the project uses |
+| [Fontsource](https://github.com/fontsource/fontsource) | MIT (fonts under OFL, below) | Self-hosted fonts |
+| [MyClawd](https://github.com/CodeChrisB/MyClawd) by CodeChrisB | No license file; used in full with the owner's permission | Pixel toolkit vendored in `landing/pixel/toolkit` (see `landing/pixel/VENDORED.md`); attributed in the page footer |
+
+- The QDay logo (`landing/public/brand/qday.svg`, recoloured to ink) is QDay's mark, used to show which chain the project runs on. The pixel Q coin is our own drawing after it.
+- Clawd is Anthropic's character, used as a non commercial fan tribute; the project is not affiliated with or endorsed by Anthropic (also stated in the page footer).
+- The arrival video (`landing/public/media/arrival.mp4`) was generated with Google Veo for this project.
+
 ## Fonts
 
-Loaded from Google Fonts through `next/font` in the web app.
+Loaded from Google Fonts through `next/font` in the web app, and self-hosted through Fontsource on the landing page.
 
 | Font | License |
 |---|---|
