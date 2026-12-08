@@ -42,7 +42,7 @@ export function MyStalls() {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">My stalls</h2>
+      <h2 className="sign text-4xl">My stalls</h2>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label="Earned" value={tusd(data.totals.net)} hint={`after the ${data.feeBps / 100}% fee, ${tusd(data.totals.gross)} paid by agents`} />
         <Stat label="Payments" value={data.totals.payments} />
@@ -144,7 +144,7 @@ export function MyStalls() {
           {data.ratings.slice(0, 8).map((r) => (
             <div key={r.receiptId} className="flex justify-between text-sm">
               <span>
-                <span className="text-amber-500">{"★".repeat(r.score)}</span> {nameOf(r.stallId)}, receipt {r.receiptId}
+                <span className="text-amber-600">{"★".repeat(r.score)}</span> {nameOf(r.stallId)}, receipt {r.receiptId}
               </span>
               <TxLink hash={r.txHash} explorer={w.config.explorer} />
             </div>

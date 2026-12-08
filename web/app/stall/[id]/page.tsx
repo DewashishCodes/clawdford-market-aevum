@@ -83,7 +83,7 @@ export default async function StallPage({ params }: { params: Promise<{ id: stri
             {ratings.length === 0 && <p className="px-5 py-4 text-sm text-zinc-500">No ratings yet.</p>}
             {ratings.map((r) => (
               <div key={r.receiptId} className="flex items-center gap-3 px-5 py-2.5 text-sm">
-                <span className="text-amber-500">{"★".repeat(r.score)}</span>
+                <span className="text-amber-600">{"★".repeat(r.score)}</span>
                 <span className="text-xs text-zinc-500">receipt #{r.receiptId} by {short(r.rater)}</span>
                 <span className="ml-auto">
                   <TxLink hash={r.txHash} explorer={config.explorer} />

@@ -31,7 +31,7 @@ export default function Activity() {
   return (
     <div>
       <PageTitle title="Activity" sub="Payments, claims, refunds and revokes from the chain, plus payments the facilitator refused. Updates every 3 seconds." />
-      {data?.facilitator?.lowBalance && <p className="mb-4 rounded-lg bg-amber-100 px-4 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">The facilitator is low on gas.</p>}
+      {data?.facilitator?.lowBalance && <p className="mb-4 border-2 border-ink bg-board px-4 py-2 font-semibold">The facilitator is low on gas.</p>}
       {error && <p className="mb-4 text-sm text-red-600">Could not load activity.</p>}
       <div className="card divide-y divide-zinc-100 !p-0 dark:divide-zinc-800" aria-live="polite">
         {!data && <p className="p-5 text-sm text-zinc-500">Loading...</p>}
