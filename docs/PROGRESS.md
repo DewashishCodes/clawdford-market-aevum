@@ -11,11 +11,17 @@ Deadlines: feature freeze Dec 10, 12:00 IST; DoraHacks submission Dec 11 before 
 1. **Demo video, 3 to 5 minutes (required by DoraHacks).** Script outline in PRD section 13: hook, owner console (gasless deposit, create a pass), one prompt in Claude Code buying from six stalls while `/activity` updates, the Shady stall refused, a payment over the cap refused, Revoke and refund, close. Record on Aevum with the stack below, or on the fork with `pnpm --filter @clawdford/mcp dev-stack` if testnet funds are short. Use a production build of the web app for recording (`next build` then `next start`): dev mode pauses to compile each page.
 2. **DoraHacks BUIDL page.** Fields in `docs/QDAY_NOTES.md` (question 4): logo, name, one-liner, tags, team, Markdown description (problem, how it works, key features, tech stack, hackathon requirements), GitHub link and video link required, live URL optional. Track: Native AI Assistants. Draft the description from the README.
 3. **README polish:** demo video link, an architecture diagram (owner, vault, agent with MCP, facilitator, stalls), a short "for judges" section with explorer links, and a screenshot of the Season Pass home page.
-4. **Waiting on the user:** publish the MCP to npm (npmjs.com account with 2FA, org `clawdford` or rename to `clawdford-mcp`, `npm login`, then `pnpm --filter @clawdford/mcp publish --access public --no-git-checks`), or drop the `npx` line from the README. Decide on a read-only Vercel deploy of the web app, or no public URL. A Marathi reader checks "क्लॉडफर्ड मार्केट" on the nameboard.
+4. **Waiting on the user:** Decide on a read-only Vercel deploy of the web app, or no public URL. A Marathi reader checks "क्लॉडफर्ड मार्केट" on the nameboard.
 5. **Restart the Aevum stack** (from the repo root, keys from `.env`): `pnpm --filter @clawdford/facilitator start`, `pnpm --filter @clawdford/sellers start`, `CHAIN_ID=44005 FACILITATOR_URL=http://127.0.0.1:4020 pnpm --filter @clawdford/web dev`. Sessions 1 (revoked) and 2 (0.1 cap) have expired; for a new agent run `pnpm owner session --approve` from `mcp/` and use the printed `aevum-mcp-<id>.json`.
 6. **Funds left** (Nov 26, unchanged since): deployer about 1.8 tUSD8 and 0.54 tQDAY; owner 0.2 tUSD8 in wallet plus about 0.69 in the vault, 0.039 tQDAY; seller's 2 tUSD8 is staked and it has earned about 0.3; facilitator about 0.3 tQDAY.
 7. Known polish items, only if time allows: stall pages show the local seller endpoint (`http://127.0.0.1:4030/...`); refusal reasons on `/activity` are raw error names (`PerPaymentCapExceeded`); most stalls are unrated. Still open: PRD questions 1 to 3 in `docs/QDAY_NOTES.md`. The SDK e2e stream test failed once in six runs locally (5 second close window); rerun if CI flakes there.
 8. Local only, not committed: `.claude/` holds the Impeccable design skill, its agents and its hooks (`settings.local.json`).
+
+## MCP published to npm (Dec 8)
+
+- `@clawdford/mcp@0.1.0` is on npm under the `clawdford` org (owner `dewashishcodes`, 2FA on). Published from the packed tarball (`pnpm pack`, so `workspace:*` is rewritten) with `npm publish <tgz> --access public --auth-type=web`; the browser approval needs a real terminal, not a `!` command. The first version took about 3 minutes to become visible after npm's processing.
+- Checked from an empty folder: `npx -y @clawdford/mcp@0.1.0` starts the server, lists all 10 tools and `market_search` reads the 8 stalls from Aevum (throwaway session key, nothing paid). The plugin pins `@clawdford/mcp@0.1`, so 0.1.x releases reach it.
+- Next release: bump `version` in `mcp/package.json`, then the same pack and publish.
 
 ## Loaders (Dec 8)
 
