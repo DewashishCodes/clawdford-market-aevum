@@ -115,3 +115,8 @@ The first web app used a generic dark dashboard look. For the judges' first ten 
 ## D25. Route loading screens instead of a faster indexer, for now (Dec 8)
 
 Home, market and stall pages are server-rendered from an in-memory indexer that reads every protocol event from the deploy block over the public RPC, so a cold load can take tens of seconds (more in dev mode, which also compiles each route on first visit). Rather than add a persistent index before the deadline, each of these routes has a `loading.tsx` that shows the station-style loader and a fare chart skeleton at once, and client pages (wallet, activity, tasks, My stalls) show the same loader while they fetch. Busy buttons get a spinner. Animations stop under `prefers-reduced-motion`.
+
+## D26. The landing page is a separate static site in `landing/` (Dec 8)
+
+PRD: no landing page was planned; the web app's home page was the front door. Reality: DoraHacks and the README need a public link that works without our local stack, so `landing/` is a small Vite + Tailwind 4 static site (no framework, a few kB of script) in the Season Pass look (D24), meant for static hosting such as Cloudflare Pages. Motion stays cheap: a short generated video for the arrival, pixel sprites drawn with the vendored MyClawd toolkit (owner's permission, attributed in the footer and `NOTICE.md`) and CSS steps, no long renders. Every number and hash on the page comes from the Aevum run record or the README; the receipt trail is session 1 of that run (0.3085 tUSD8), and the stats card is the fork run with Claude Code (0.3065), each labelled with its source.
+
