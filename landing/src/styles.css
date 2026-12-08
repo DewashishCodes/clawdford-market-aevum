@@ -164,7 +164,15 @@ details[open] .plus { transform: rotate(45deg); }
 #site-nav { transition: opacity 600ms var(--ease-base), transform 600ms var(--ease-base); }
 #site-nav.wait { opacity: 0; transform: translateY(-1rem); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .board-text { opacity: 1; transform: none; transition: none; } }
-
+/* Portrait phones: covering the screen would crop the board, so zoom the video until the board fills ~92% of the width
+   and make the arrival as tall as that box (no letterbox). Small board text gets a little bigger to stay legible. */
+@media (orientation: portrait) and (max-width: 767px) {
+  .arrival { width: 260vw; }
+  #top { height: min(100svh, 146.25vw); }
+  .bt-top, .bt-foot { font-size: 1.05cqw; }
+  .bt-chips { font-size: 0.95cqw; }
+  .bt-chips li.bt-arrow { font-size: 1.1cqw; }
+}
 
 /* Receipt trail: above section backgrounds, below section content (base layer, so sticky/absolute utilities win) */
 @layer base { main > section > * { position: relative; z-index: 2; } }
