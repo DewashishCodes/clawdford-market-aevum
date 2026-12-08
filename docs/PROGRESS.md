@@ -4,22 +4,29 @@ Newest first. One entry per phase (see `docs/PHASES.md`).
 
 ## Next session: start here
 
-State on Nov 26: phases 0 to 9 merged, phase 10 done except hosting (not planned, D23), onboarding quick wins merged (PRs up to #17). Protocol and the 8 demo stalls live on Aevum with names and agent cards served from `market/44005/` on GitHub. Run record: `docs/demo-runs/2026-11-25-aevum.md`.
+State on Dec 8: phases 0 to 10 merged (hosting dropped, D23), onboarding, static metadata, the Season Pass redesign (D24) and loaders (D25) merged, PRs up to #21. Protocol and the 8 demo stalls are live on Aevum. Run record: `docs/demo-runs/2026-11-25-aevum.md`. **Next session is the submission (phase 11, branch `phase/11-submission`).**
 
-1. **Waiting on the user: publish the MCP to npm.** npmjs.com account with 2FA, create the free org `clawdford` (if taken, rename the package, e.g. unscoped `clawdford-mcp`, which was free on Nov 26), `npm login`, then `pnpm --filter @clawdford/mcp publish --access public --no-git-checks` (builds the bundle first). Then test `npx -y @clawdford/mcp` and the plugin (`/plugin marketplace add DewashishCodes/clawdford-market-aevum`, `/plugin install clawdford@clawdford-market`) from a clean folder.
-2. **Decide:** web app on Vercel (read-only, serverless, so nothing idles) or no public URL.
-3. **Next work:** `/docs` section in the web app and a video slot on the home page; then UI items: read-only demo mode (view any address without a wallet), guided first run for owners, an agent-run timeline view, owner dashboard extras (agent names, spend over time, alerts near caps). Docs should list supported wallets (MetaMask, Rabby, OKX, Coinbase Wallet via "Add Aevum to wallet"); social login providers are a roadmap item.
-4. **Phase 11:** demo video script and recording, README polish, DoraHacks text (form fields in `docs/QDAY_NOTES.md`: GitHub link and video required).
-5. **Restart the Aevum stack** (all from the repo root, keys from `.env`): `pnpm --filter @clawdford/facilitator start`, `pnpm --filter @clawdford/sellers start`, `CHAIN_ID=44005 FACILITATOR_URL=http://127.0.0.1:4020 pnpm --filter @clawdford/web dev`. Sessions 1 (revoked) and 2 (0.1 cap) have expired; for a new agent run `pnpm owner session --approve` from `mcp/` and use the printed `aevum-mcp-<id>.json`.
-6. **Funds left** (Nov 26): deployer about 1.8 tUSD8 and 0.54 tQDAY; owner 0.2 tUSD8 in wallet plus about 0.69 in the vault, 0.039 tQDAY; seller's 2 tUSD8 is staked and it has earned about 0.3; facilitator about 0.3 tQDAY.
-7. Still open: PRD questions 1 to 3 in `docs/QDAY_NOTES.md`. The SDK e2e stream test failed once in six runs locally (5 second close window against the real clock); rerun if CI flakes there.
+Deadlines: feature freeze Dec 10, 12:00 IST; DoraHacks submission Dec 11 before 13:30 IST (08:00 UTC); Demo Day Dec 15, 11:30 IST (live 3 to 5 minutes if in the top 5, someone must be available).
+
+1. **Demo video, 3 to 5 minutes (required by DoraHacks).** Script outline in PRD section 13: hook, owner console (gasless deposit, create a pass), one prompt in Claude Code buying from six stalls while `/activity` updates, the Shady stall refused, a payment over the cap refused, Revoke and refund, close. Record on Aevum with the stack below, or on the fork with `pnpm --filter @clawdford/mcp dev-stack` if testnet funds are short. Use a production build of the web app for recording (`next build` then `next start`): dev mode pauses to compile each page.
+2. **DoraHacks BUIDL page.** Fields in `docs/QDAY_NOTES.md` (question 4): logo, name, one-liner, tags, team, Markdown description (problem, how it works, key features, tech stack, hackathon requirements), GitHub link and video link required, live URL optional. Track: Native AI Assistants. Draft the description from the README.
+3. **README polish:** demo video link, an architecture diagram (owner, vault, agent with MCP, facilitator, stalls), a short "for judges" section with explorer links, and a screenshot of the Season Pass home page.
+4. **Waiting on the user:** publish the MCP to npm (npmjs.com account with 2FA, org `clawdford` or rename to `clawdford-mcp`, `npm login`, then `pnpm --filter @clawdford/mcp publish --access public --no-git-checks`), or drop the `npx` line from the README. Decide on a read-only Vercel deploy of the web app, or no public URL. A Marathi reader checks "क्लॉडफर्ड मार्केट" on the nameboard.
+5. **Restart the Aevum stack** (from the repo root, keys from `.env`): `pnpm --filter @clawdford/facilitator start`, `pnpm --filter @clawdford/sellers start`, `CHAIN_ID=44005 FACILITATOR_URL=http://127.0.0.1:4020 pnpm --filter @clawdford/web dev`. Sessions 1 (revoked) and 2 (0.1 cap) have expired; for a new agent run `pnpm owner session --approve` from `mcp/` and use the printed `aevum-mcp-<id>.json`.
+6. **Funds left** (Nov 26, unchanged since): deployer about 1.8 tUSD8 and 0.54 tQDAY; owner 0.2 tUSD8 in wallet plus about 0.69 in the vault, 0.039 tQDAY; seller's 2 tUSD8 is staked and it has earned about 0.3; facilitator about 0.3 tQDAY.
+7. Known polish items, only if time allows: stall pages show the local seller endpoint (`http://127.0.0.1:4030/...`); refusal reasons on `/activity` are raw error names (`PerPaymentCapExceeded`); most stalls are unrated. Still open: PRD questions 1 to 3 in `docs/QDAY_NOTES.md`. The SDK e2e stream test failed once in six runs locally (5 second close window); rerun if CI flakes there.
+8. Local only, not committed: `.claude/` holds the Impeccable design skill, its agents and its hooks (`settings.local.json`).
+
+## Loaders (Dec 8)
+
+- `web/components/loader.tsx`: `Loader` (signboard label over an indicator track with a yellow block running along it), `Spinner` for busy buttons, `FareChartSkeleton`. `loading.tsx` for `/`, `/market` and `/stall/[id]`; loaders on wallet, activity, tasks and My stalls; spinners on deposit, create session, revoke, check and list. Reduced motion stops the animations (D25). PR #20.
 
 ## Season Pass redesign of the web app (Dec 8)
 
 - Picked from a round of five directions (and a round of calmer hybrids) published as a private options page: "Season Pass", after the Mumbai local's station nameboard, monthly season pass and fare chart. A season pass already is a scoped budget (class, validity, fare), so caps, categories, expiry and revoke map onto it.
 - Board yellow and ink on ticket white, square corners, Barlow Condensed signage, Barlow body, IBM Plex Mono for fares, a Marathi line on the nameboard (needs a native speaker's check). Light only.
 - Home: nameboard, hook, a season pass card that explains each cap and links to Wallet, live numbers, the fare chart and the latest receipts as tickets. Market is the fare chart with every fare on one shared log scale. Wallet shows revoked sessions as a CANCELLED stamp and cap meters with four states (slack, ok, near, hit). Other pages pick the look up from the shared classes.
-- `PRODUCT.md` at the root holds product context for design work (Impeccable skill).
+- `PRODUCT.md` at the root holds product context for design work (Impeccable skill). PR #19, D24.
 
 ## Static stall metadata on Aevum (Nov 26)
 

@@ -12,6 +12,24 @@ Clawdford Market is released under the MIT License (see `LICENSE`).
 | [TypeScript](https://github.com/microsoft/TypeScript) | Apache-2.0 | Language |
 | [Vitest](https://github.com/vitest-dev/vitest) | MIT | Tests |
 | [tsx](https://github.com/privatenumber/tsx) | MIT | Script runner |
+| [zod](https://github.com/colinhacks/zod) | MIT | x402 and API schemas |
+| [Express](https://github.com/expressjs/express) | MIT | Facilitator and demo seller servers |
+| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) | MIT | MCP server |
+| [esbuild](https://github.com/evanw/esbuild) | MIT | Bundles the MCP server for `npx` |
+| [Next.js](https://github.com/vercel/next.js) | MIT | Web app |
+| [React](https://github.com/facebook/react) | MIT | Web app |
+| [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) | MIT | Web app styles |
+| [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped) (`@types/*`) | MIT | Type definitions |
+
+## Fonts
+
+Loaded from Google Fonts through `next/font` in the web app.
+
+| Font | License |
+|---|---|
+| [Barlow and Barlow Condensed](https://github.com/jpt/barlow) | SIL Open Font License 1.1 |
+| [IBM Plex Mono](https://github.com/IBM/plex) | SIL Open Font License 1.1 |
+| [Noto Sans Devanagari](https://github.com/notofonts/devanagari) | SIL Open Font License 1.1 |
 
 ## Aevum Starter Kit
 

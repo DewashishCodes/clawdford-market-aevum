@@ -32,4 +32,6 @@ Read first: `docs/PROGRESS.md` (top section "Next session: start here"), then `d
 - The GitHub default branch is `main` (PRs target `main`).
 - `pnpm add` fails from the lowercase cwd path (`desktop/projects`). Run `pnpm --filter <pkg> add ...` from `C:/Users/Dewashish Lambore/Desktop/PROJECTS/aevum_hackathon`.
 - `node:sqlite` is loaded with `createRequire` because vitest 2 can't resolve it as an import (see `shortcut:` comments).
+- Web design is "Season Pass" (D24): tokens and shared classes (`.card`, `.btn`, `.btn-dark`, `.sign`, `.track`) in `web/app/globals.css`, light only (`dark:` needs a `.dark` class that is never set). Reuse `Nameboard`, `PageTitle`, `Badge`, `Bar` (`components/ui.tsx`), `FareChart` and `Loader` instead of new styles. `PRODUCT.md` is the product context for design work.
+- The web dev server is slow on this box (first compile of a route takes seconds, the indexer reads all events on a cold start); warm pages with `curl` before checking in Chrome, and use `next build` + `next start` for recordings.
 - The x402 envelope is v2 but our payloads are vault messages (D11); streams are pay as you go (D12); the facilitator pays sellers' gas (D13); agent cards come from the identity's on-chain URI (D14).

@@ -4,7 +4,7 @@
 
 Built for the Aevum Builder Challenge #1 (QDay), track Native AI Assistants. Settles on the QDay Aevum testnet (chain ID 44005) in tUSD8. Named after Crawford Market in Mumbai: one roof, hundreds of stalls, open prices.
 
-> Status: every workflow ran on the Aevum testnet with real tUSD8 (Nov 25, [run with explorer links](docs/demo-runs/2026-11-25-aevum.md)). Contracts, x402 facilitator, SDKs, 8 demo stalls, MCP server and web app are done (phases 0 to 10 part 2); hosting and the submission are next. See [docs/PHASES.md](docs/PHASES.md) and [docs/PROGRESS.md](docs/PROGRESS.md).
+> Status (Dec 8): every workflow ran on the Aevum testnet with real tUSD8 (Nov 25, [run with explorer links](docs/demo-runs/2026-11-25-aevum.md)). Contracts, x402 facilitator, SDKs, 8 demo stalls, MCP server, Claude Code plugin and web app are done, and the web app has its final "Season Pass" design. The submission (demo video, DoraHacks page) is next. See [docs/PHASES.md](docs/PHASES.md) and [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## The problem
 
@@ -58,9 +58,12 @@ services/facilitator/  /supported /verify /settle /claim /close /activity, SQLit
 services/sellers/   demo stalls 1 to 8 on one server, seed script
 mcp/                MCP server (stdio) for Claude Code and Codex; holds only the session key
 web/                Next.js app: market, owner console, seller onboarding, tasks, activity
+claude-plugin/      Claude Code plugin: the MCP server, a "how to shop" skill, /clawdford:budget
+market/<chainId>/   static stall catalog and agent cards the chain points at (D23)
 tools/              Shanghai bytecode checker
-docs/               PRD, phases, progress, decisions, QDay notes
+docs/               PRD, phases, progress, decisions, QDay notes, demo run records
 deployments/        <chainId>.json written by the deploy script
+PRODUCT.md          product context for design work on the web app
 ```
 
 ## Run it
@@ -106,7 +109,9 @@ Use the market from Claude Code: install the plugin (MCP server, a "how to shop"
 
 Any other MCP client (Codex, Cursor): `npx -y @clawdford/mcp` with `SESSION_KEY` and `SESSION_ID` in its env. Details in [`mcp/README.md`](mcp/README.md). Sellers see earnings, open channels, tasks in flight and ratings under "My stalls" on `/sell`. To try everything locally, `pnpm --filter @clawdford/mcp dev-stack` starts a fork of Aevum with the facilitator, the seeded stalls and a funded session, and writes `mcp/dev-mcp.json` for `claude --mcp-config`.
 
-Run the web app against Aevum: `pnpm --filter @clawdford/web dev` (port 3000; `CHAIN_ID`, `FACILITATOR_URL` and optional `RPC_URL` from the environment, see `.env.example`). Connect MetaMask with "Add Aevum to wallet". Pages: `/` (stats and latest receipts), `/market`, `/stall/[id]`, `/wallet` (owner console: gasless deposit, sessions with caps, live spend, Revoke, channels, ratings), `/sell` (identity, 402 check, stake and list), `/tasks` (task board and the human review queue), `/activity` (live feed). Locally, `pnpm --filter @clawdford/mcp dev-stack` prints the line that starts it against a fork with a dev wallet, no MetaMask needed.
+Run the web app against Aevum: `pnpm --filter @clawdford/web dev` (port 3000; `CHAIN_ID`, `FACILITATOR_URL` and optional `RPC_URL` from the environment, see `.env.example`). Connect MetaMask with "Add Aevum to wallet". Pages: `/` (station nameboard, the agent season pass explained, live numbers, the fare chart, latest receipts), `/market` (the fare chart with filters, every fare on one shared scale), `/stall/[id]`, `/wallet` (owner console: gasless deposit, sessions with caps, live spend, Revoke, channels, ratings), `/sell` (identity, 402 check, stake and list), `/tasks` (task board and the human review queue), `/activity` (live feed). Locally, `pnpm --filter @clawdford/mcp dev-stack` prints the line that starts it against a fork with a dev wallet, no MetaMask needed.
+
+The design is "Season Pass", after the Mumbai local train's station nameboard, monthly season pass and fare chart: an agent session is a pass with fare limits (caps), classes (categories) and a "valid till" (expiry), and a revoked one is stamped CANCELLED. Board yellow and ink on ticket white, Barlow Condensed signage, IBM Plex Mono fares (D24). Pages that read the chain show a loading screen while the indexer catches up (D25).
 
 Demo stalls 1 to 8 are listed on Aevum (`deployments/stalls-44005.json`). Every PRD workflow ran on Aevum with real tUSD8: [docs/demo-runs/2026-11-25-aevum.md](docs/demo-runs/2026-11-25-aevum.md).
 
