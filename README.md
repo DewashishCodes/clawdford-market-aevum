@@ -30,6 +30,10 @@
 
 Named after Crawford Market in Mumbai: one roof, hundreds of stalls, open prices. Here the stalls sell AI services (models, datasets, skills, human review), the shoppers are AI agents, and every agent carries a **season pass**: an on-chain session with fare limits, allowed classes and a "valid till" date, which its owner can cancel at any moment.
 
+<p align="center">
+  <img src="docs/assets/home.png" alt="Home page of the web app on Aevum: the Clawdford Market nameboard, 'Give your agent a budget, not a wallet', the agent season pass with per-payment, daily and total caps, live numbers (8 stalls, 8 payments, 0.3095 tUSD8 settled, 2 passes issued) and the three steps." width="90%">
+</p>
+
 ## For judges
 
 | What | Where |
@@ -382,6 +386,17 @@ End to end (each spawns anvil, deploys and pays over HTTP; run them one at a tim
 ## The web app
 
 The design is **Season Pass**, after the Mumbai local train's station nameboard, monthly season pass and fare chart. A season pass already is a scoped budget (class, validity, fare), so caps, categories, expiry and revoke map straight onto it: a revoked session is stamped CANCELLED.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/market.png" alt="Market page: the fare chart, every stall with class, mode, fare on one shared log scale and a payee badge; the shady stall shows PAYEE MISMATCH."></td>
+    <td width="50%"><img src="docs/assets/stall.png" alt="Stall page for Case notes search: 0.0010 tUSD8 per query, payee confirmed, identity, agent card, 0.25 tUSD8 stake, and two on-chain receipts."></td>
+  </tr>
+  <tr>
+    <td align="center"><code>/market</code>: the fare chart, read live from Aevum</td>
+    <td align="center"><code>/stall/3</code>: payee, identity, stake and on-chain receipts</td>
+  </tr>
+</table>
 
 | Page | What's there |
 |---|---|
