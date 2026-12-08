@@ -6,6 +6,7 @@ import { agentVaultAbi, mockTUSD8Abi, reputationRegistryAbi } from "@clawdford/a
 import { Badge, Bar, PageTitle, TxLink } from "@/components/ui";
 import { CATEGORIES, ago, tusd } from "@/lib/format";
 import { errorText, useWallet } from "@/lib/wallet";
+import { Loader, Spinner } from "@/components/loader";
 
 interface Owner {
   vaultBalance: string;
@@ -127,10 +128,10 @@ function Funds({ owner, refresh }: { owner: Owner; refresh: () => void }) {
         <div className="flex flex-wrap gap-2">
           <input id="dep" className="input max-w-32" value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" />
           <button className="btn" disabled={!!busy} onClick={gasless}>
-            {busy === "gasless" ? "Signing..." : "Deposit gasless"}
+            {busy === "gasless" ? <><Spinner /> Signing...</> : "Deposit gasless"}
           </button>
           <button className="btn-ghost" disabled={!!busy} onClick={withApprove}>
-            {busy === "approve" ? "Sending..." : "Approve + deposit"}
+            {busy === "approve" ? <><Spinner /> Sending...</> : "Approve + deposit"}
           </button>
         </div>
         <p className="mt-1 text-xs text-zinc-500">Gasless: you sign an EIP-3009 authorization and the facilitator submits it. The vault always credits the signer.</p>
@@ -228,7 +229,7 @@ function NewSession({ refresh }: { refresh: () => void }) {
         </label>
       </div>
       <button className="btn" disabled={!!busy} onClick={create}>
-        {busy === "create" ? "Creating..." : "Create session"}
+        {busy === "create" ? <><Spinner /> Creating...</> : "Create session"}
       </button>
       <Msg msg={msg} />
       {created && (
@@ -281,7 +282,7 @@ function Sessions({ owner, refresh }: { owner: Owner; refresh: () => void }) {
               <span className="mono text-zinc-500">agent {s.agentKey}</span>
               {live && (
                 <button className="sign ml-auto min-h-11 border-[3px] border-stamp bg-stamp px-5 text-lg text-white hover:bg-white hover:text-stamp disabled:opacity-50" disabled={!!busy} onClick={() => revoke(s.sessionId)}>
-                  {busy === `revoke-${s.sessionId}` ? "Revoking..." : "Revoke now"}
+                  {busy === `revoke-${s.sessionId}` ? <><Spinner /> Revoking...</> : "Revoke now"}
                 </button>
               )}
             </div>
@@ -420,7 +421,7 @@ export default function WalletPage() {
       {w.wrongChain && <p className="rounded-lg bg-red-100 px-4 py-2 text-sm text-red-800 dark:bg-red-950 dark:text-red-200">Your wallet is on another network. Use "Add Aevum to wallet" to switch.</p>}
       {error && <p className="text-sm text-red-600">{error}</p>}
       {!owner ? (
-        <p className="text-sm text-zinc-500">Loading...</p>
+        <Loader label="Loading your vault" note="Balances, passes and receipts for this wallet, read from the chain." />
       ) : (
         <>
           <div className="grid gap-6 lg:grid-cols-2">

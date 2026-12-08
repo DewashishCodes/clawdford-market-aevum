@@ -7,6 +7,7 @@ import { MyStalls } from "@/components/my-stalls";
 import { PageTitle } from "@/components/ui";
 import { CATEGORIES, MODES, tusd } from "@/lib/format";
 import { errorText, useWallet } from "@/lib/wallet";
+import { Spinner } from "@/components/loader";
 
 interface Identity {
   identityId: string;
@@ -179,10 +180,10 @@ export default function Sell() {
             <option>POST</option>
           </select>
           <button className="btn-ghost" disabled={!!busy || !f.endpoint} onClick={runCheck}>
-            {busy === "check" ? "Checking..." : "Check endpoint"}
+            {busy === "check" ? <><Spinner /> Checking...</> : "Check endpoint"}
           </button>
           <button className="btn" disabled={!!busy || !checked} onClick={list}>
-            {busy === "list" ? "Listing..." : "Stake and list"}
+            {busy === "list" ? <><Spinner /> Listing...</> : "Stake and list"}
           </button>
         </div>
         {check && check.key === checkKey && (
