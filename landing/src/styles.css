@@ -59,6 +59,8 @@ body {
 }
 
 /* Buttons: 8px by 12px padding minimum (B2), full state set (B9). */
+/* in the components layer so utilities (hidden, md:inline-flex, !px-3) still win */
+@layer components {
 .btn {
   @apply font-sign text-base font-bold uppercase tracking-wider inline-flex items-center gap-2 border-2 border-ink px-6 py-3 transition-[transform,background-color,color] duration-300;
   transition-timing-function: var(--ease-base);
@@ -69,6 +71,7 @@ body {
 .btn-board:hover { @apply bg-ink text-board; }
 .btn-ghost { @apply bg-transparent text-ink; }
 .btn-ghost:hover { @apply bg-ink text-ticket; }
+}
 
 /* The station nameboard (same as the web app). */
 .nameboard { @apply border-[10px] border-ink bg-board; }
@@ -161,6 +164,15 @@ details[open] .plus { transform: rotate(45deg); }
 #site-nav { transition: opacity 600ms var(--ease-base), transform 600ms var(--ease-base); }
 #site-nav.wait { opacity: 0; transform: translateY(-1rem); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .board-text { opacity: 1; transform: none; transition: none; } }
+/* Portrait phones: covering the screen would crop the board, so zoom the video until the board fills ~92% of the width
+   and make the arrival as tall as that box (no letterbox). Small board text gets a little bigger to stay legible. */
+@media (orientation: portrait) and (max-width: 767px) {
+  .arrival { width: 260vw; }
+  #top { height: min(100svh, 146.25vw); }
+  .bt-top, .bt-foot { font-size: 1.05cqw; }
+  .bt-chips { font-size: 0.95cqw; }
+  .bt-chips li.bt-arrow { font-size: 1.1cqw; }
+}
 
 /* Receipt trail: above section backgrounds, below section content (base layer, so sticky/absolute utilities win) */
 @layer base { main > section > * { position: relative; z-index: 2; } }
