@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clawdford Market: budgets for AI agents on Aevum</title>
+  <meta name="description" content="Give your AI agent a budget, not a wallet. Clawdford Market lets any agent pay for models, data, skills and human review per request in tUSD8, within caps you set on chain. Live on QDay Aevum testnet.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clawdford Market: give your agent a budget, not a wallet">
+  <meta property="og:description" content="AI agents pay per request in tUSD8 on QDay Aevum, inside caps on chain their owner sets and can cancel at any time.">
+  <meta property="og:image" content="./og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6c700">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <script type="module" src="./src/main.ts"></script>
+  <noscript><style>#site-nav.wait { opacity: 1; transform: none; pointer-events: auto; }</style></noscript>
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn btn-board">Skip to content</a>
+
+  <!-- Floating nav (B7) -->
+  <header id="site-nav" class="wait fixed inset-x-0 top-4 z-40 flex justify-center px-4">
+    <nav aria-label="Main" class="flex items-center gap-6 border-2 border-ink bg-ticket/85 px-4 py-2 backdrop-blur-md">
+      <a href="#main" class="wordmark grid overflow-hidden font-sign text-xl font-bold uppercase tracking-wide" aria-label="Clawdford Market, back to top">
+        <span class="wm-en" aria-hidden="true">Clawdford<span class="bg-board px-1">Market</span></span>
+        <span class="wm-mr font-deva" lang="mr" aria-hidden="true">क्लॉडफर्ड<span class="ml-1 bg-board px-1">मार्केट</span></span>
+      </a>
+      <ul class="hidden items-center gap-6 md:flex">
+        <li><a class="title-3 hover:underline underline-offset-4" href="#story" data-nav>How it works</a></li>
+        <li><a class="title-3 hover:underline underline-offset-4" href="#tech" data-nav>Tech</a></li>
+        <li><a class="title-3 hover:underline underline-offset-4" href="#safety" data-nav>Safety</a></li>
+        <li><a class="title-3 hover:underline underline-offset-4" href="#proof" data-nav>Proof</a></li>
+        <li><a class="title-3 hover:underline underline-offset-4" href="#faq" data-nav>FAQ</a></li>
+      </ul>
+      <a href="https://github.com/DewashishCodes/clawdford-market-aevum" class="btn btn-ghost hidden !gap-1.5 !px-3 !py-2 button-sm md:inline-flex" aria-label="Star Clawdford Market on GitHub"><span data-icon="github-logo" data-size="size-4"></span>Star<span data-icon="star" data-size="size-4"></span></a>
+      <a href="#install" class="btn btn-board hidden !px-3 !py-2 button-sm md:inline-flex">Install</a>
+      <button class="burger grid gap-1 p-2 md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span class="block h-0.5 w-6 bg-ink"></span><span class="block h-0.5 w-6 bg-ink"></span><span class="block h-0.5 w-6 bg-ink"></span>
+      </button>
+    </nav>
+  </header>
+  <div id="menu" class="menu fixed inset-0 z-30 flex flex-col justify-center gap-6 bg-ticket/95 px-8 backdrop-blur-xl md:hidden">
+    <a class="heading-3" href="#story">How it works</a>
+    <a class="heading-3" href="#tech">Tech</a>
+    <a class="heading-3" href="#safety">Safety</a>
+    <a class="heading-3" href="#proof">Proof</a>
+    <a class="heading-3" href="#faq">FAQ</a>
+    <a class="heading-3" href="#install">Install</a>
+    <a class="heading-3" href="https://github.com/DewashishCodes/clawdford-market-aevum">Star on GitHub</a>
+  </div>
+
+  <main id="main" class="relative">
+    <!-- Receipt trail: the agent's real Aevum ledger written along one route down the page (src/ledger.ts) -->
+    <svg id="trail" class="pointer-events-none absolute inset-0 z-[1] size-full" aria-hidden="true" preserveAspectRatio="none">
+      <path id="trail-path" class="trail-perf" />
+    </svg>
+    <button id="replay" type="button" class="absolute z-[3]" aria-label="Ride again: back to the top, the train pulls in again">
+      <span class="qcoin replay-coin" aria-hidden="true"></span><span class="replay-label caption-3" aria-hidden="true">Ride again &uarr;</span>
+    </button>
+    <!-- Arrival: the train pulls in, and the blank station board becomes the nameboard -->
+    <section id="top" class="relative h-svh overflow-hidden bg-ink" aria-label="Arriving at Clawdford Market">
+      <div class="arrival absolute left-1/2 top-1/2 aspect-video -translate-x-1/2 -translate-y-1/2">
+        <video id="arrival" class="absolute inset-0 size-full object-cover" src="./media/arrival.mp4" poster="./media/arrival-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+        <div class="board-text absolute" aria-hidden="true">
+          <div class="bt-top flex items-center justify-between font-mono uppercase tracking-widest">
+            <span>Platform 1 · Agent payments</span>
+            <span class="bt-code font-sign font-bold">CFM</span>
+          </div>
+          <p class="bt-head font-sign font-bold uppercase leading-none tracking-wide">Pay per call.<br>Never the wallet.</p>
+          <ul class="bt-chips flex font-mono uppercase tracking-wider">
+            <li>Per-call cap</li><li>Daily cap</li><li>Exact payee</li><li class="bt-arrow font-sign font-bold">Market &rarr;</li>
+          </ul>
+          <p class="bt-foot flex items-center font-mono uppercase tracking-widest"><span class="qcoin" aria-hidden="true"></span><img src="./brand/qday.svg" alt="QDay"> Aevum testnet · 44005</p>
+          <canvas id="board-clawd" class="pixel absolute bottom-0" width="82" height="70"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <p class="caption-3 mb-6"><span class="bg-ink px-2 py-1 text-board">Aevum Builder Challenge</span> Native AI Assistants</p>
+        <h1 class="heading-1 max-w-[680px]">Give your agent<br>a budget, not a wallet</h1>
+        <p class="body-1-lg mt-6 max-w-[680px]">Clawdford Market lets any AI agent pay for models, data, skills and human review per request in tUSD8. You set the caps on chain. Your agent can never spend past them, and you can cancel its pass at any moment.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#install" class="btn btn-board">Install the Claude Code plugin <span data-icon="arrow-down" aria-hidden="true"></span></a>
+          <a href="https://github.com/DewashishCodes/clawdford-market-aevum" class="btn btn-ghost"><span data-icon="github-logo"></span>Star on GitHub<span data-icon="star"></span></a>
+        </div>
+        <p class="caption-5 mt-8 flex items-center gap-2"><span class="qcoin" aria-hidden="true"></span>Every workflow ran on QDay Aevum testnet with real tUSD8. <a class="underline underline-offset-2" href="#proof">See the transactions</a></p>
+      </div>
+      <figure class="reveal">
+        <div class="led p-3">
+          <canvas id="hero-board" width="192" height="64" class="pixel aspect-[3/1] w-full" role="img" aria-label="Pixel art Clawd holding up a yellow season pass that lists its limits: per call, daily, total and valid till."></canvas>
+        </div>
+        <figcaption class="caption-3 mt-3 text-center">Platform 1 · Agent season pass</figcaption>
+      </figure>
+    </section>
+
+    <!-- The scroll story: six chapters, the board scrubs with scroll -->
+    <section id="story" aria-label="How it works, in six stops" class="relative" style="height: 640vh">
+      <div class="sticky top-0 flex h-svh items-center">
+        <div class="mx-auto grid w-full max-w-6xl items-center gap-8 px-6 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <div class="order-2 lg:order-1">
+            <ol class="mb-8 flex items-center gap-0" aria-label="Stops">
+              <li class="flex items-center"><span class="stop on"></span></li>
+              <li class="flex items-center"><span class="h-0.5 w-8 bg-ink sm:w-12"></span><span class="stop"></span></li>
+              <li class="flex items-center"><span class="h-0.5 w-8 bg-ink sm:w-12"></span><span class="stop"></span></li>
+              <li class="flex items-center"><span class="h-0.5 w-8 bg-ink sm:w-12"></span><span class="stop"></span></li>
+              <li class="flex items-center"><span class="h-0.5 w-8 bg-ink sm:w-12"></span><span class="stop"></span></li>
+              <li class="flex items-center"><span class="h-0.5 w-8 bg-ink sm:w-12"></span><span class="stop"></span></li>
+            </ol>
+            <div class="relative min-h-72">
+              <article class="chapter-copy absolute inset-0" data-chapter="0">
+                <p class="caption-3">Stop 1 · The pass</p>
+                <h2 class="heading-3 mt-3">You issue a pass, not a key to your wallet</h2>
+                <p class="body-3 mt-4">Deposit tUSD8 into the AgentVault without paying gas. Then give your agent a session: a cap per call, a daily cap, a total cap, the classes of stall it may use and an end date. The agent key is made in your browser and shown once.</p>
+              </article>
+              <article class="chapter-copy out absolute inset-0" data-chapter="1">
+                <p class="caption-3">Stop 2 · The station</p>
+                <h2 class="heading-3 mt-3">Any agent can ride</h2>
+                <p class="body-3 mt-4">Claude Code, Codex, Cursor or any MCP client. The agent holds one session key and nothing else. One line, <code class="font-mono text-sm">npx -y @clawdford/mcp</code>, and it can search the market and pay.</p>
+              </article>
+              <article class="chapter-copy out absolute inset-0" data-chapter="2">
+                <p class="caption-3">Stop 3 · The market</p>
+                <h2 class="heading-3 mt-3">Pay per call, per drop or per job</h2>
+                <p class="body-3 mt-4">Stalls answer HTTP 402 with a quote the seller signed (x402). A search pays once. A model or dataset streams through a channel, a voucher per call. A human review sits in escrow until the result checks out. A skill is bought once and kept.</p>
+              </article>
+              <article class="chapter-copy out absolute inset-0" data-chapter="3">
+                <p class="caption-3">Stop 4 · The shady stall</p>
+                <h2 class="heading-3 mt-3">Wrong payee? It walks away</h2>
+                <p class="body-3 mt-4">Before it signs anything, the agent checks the quote's payee against the stall's entry on chain and the seller's agent card. When they differ, the payment is refused and nothing is charged.</p>
+              </article>
+              <article class="chapter-copy out absolute inset-0" data-chapter="4">
+                <p class="caption-3">Stop 5 · The fare gate</p>
+                <h2 class="heading-3 mt-3">Over the fare, the gate stays shut</h2>
+                <p class="body-3 mt-4">Every payment passes one check in the vault: revoked, expired, class, allowlist, cap per call, daily cap, total cap, balance. A fare above the cap fails in simulation, before any transaction is sent.</p>
+              </article>
+              <article class="chapter-copy out absolute inset-0" data-chapter="5">
+                <p class="caption-3">Stop 6 · Home</p>
+                <h2 class="heading-3 mt-3">Cancel any time. The change comes home</h2>
+                <p class="body-3 mt-4">Revoke the pass in one click. The next payment fails on chain, open channels close, and unused deposits return to your balance. In our run, Claude Code bought from six stalls and spent 0.3065 of a 1 tUSD8 budget.</p>
+              </article>
+            </div>
+          </div>
+          <div class="order-1 lg:order-2">
+            <div class="led p-3">
+              <canvas id="story-board" width="192" height="64" class="pixel aspect-[3/1] w-full" role="img" aria-label="Pixel art of Clawd, the agent, at each stop of the story."></canvas>
+            </div>
+            <p class="caption-3 mt-3 flex justify-between"><span id="story-label">Stop 1 of 6</span><span>Scroll to ride</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tagline reveal (B11) -->
+    <section class="mx-auto max-w-6xl px-6 py-24 md:py-32" aria-label="Tagline">
+      <p class="tagline heading-2 max-w-[680px] md:max-w-[900px]">Your agent can spend the fare. It can never spend the wallet.</p>
+    </section>
+
+    <!-- Who it's for -->
+    <section class="mx-auto max-w-6xl px-6 py-24" aria-labelledby="who">
+      <h2 id="who" class="heading-2 reveal">One market, three riders</h2>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <article class="reveal border-2 border-ink bg-white">
+          <div class="perf h-full pl-8">
+            <div class="h-full bg-white p-6">
+              <p class="caption-3">For owners</p>
+              <h3 class="heading-5 mt-2">Budgets, not wallets</h3>
+              <ul class="body-6 mt-4 grid gap-2">
+                <li>Gasless deposit with one signature</li>
+                <li>Caps per call, per day and in total, an end date, classes and an optional stall allowlist</li>
+                <li>Live spend meters and one click Revoke</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="reveal border-2 border-ink bg-white">
+          <div class="perf h-full pl-8">
+            <div class="h-full bg-white p-6">
+              <p class="caption-3">For agents</p>
+              <h3 class="heading-5 mt-2">Shop without a human</h3>
+              <ul class="body-6 mt-4 grid gap-2">
+                <li>One MCP server, ten tools, any client</li>
+                <li>Every reply carries the budget left, so the agent plans its spend</li>
+                <li>Refusals come back readable, with nothing charged</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="reveal border-2 border-ink bg-white">
+          <div class="perf h-full pl-8">
+            <div class="h-full bg-white p-6">
+              <p class="caption-3">For sellers</p>
+              <h3 class="heading-5 mt-2">Earn per request</h3>
+              <ul class="body-6 mt-4 grid gap-2">
+                <li>Wrap any HTTP route in one <code class="font-mono">paid()</code> middleware</li>
+                <li>Exact, stream, task or license pricing</li>
+                <li>The facilitator pays your gas; earnings show live under My stalls</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Safety -->
+    <section id="safety" class="bg-ink py-24 text-ticket" aria-labelledby="safety-h">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="caption-3 text-board reveal">The fare gate</p>
+        <h2 id="safety-h" class="heading-2 mt-3 max-w-[900px] reveal">Eight checks in one function, before a single token moves</h2>
+        <p class="body-1-lg mt-6 max-w-[680px] text-ticket/80 reveal">Every way to pay (a call, a channel, a top up, a task) runs through <code class="font-mono text-board">_charge</code> in the AgentVault. If any check fails, the transaction reverts and nothing moves.</p>
+        <ol class="mt-12 grid gap-px border-2 border-board bg-board sm:grid-cols-2 lg:grid-cols-4">
+          <li class="reveal bg-ink p-6"><p class="caption-3 text-board">01</p><p class="title-2 mt-2">Not revoked</p></li>
+          <li class="reveal bg-ink p-6"><p class="caption-3 text-board">02</p><p class="title-2 mt-2">Not expired</p></li>
+          <li class="reveal bg-ink p-6"><p class="caption-3 text-board">03</p><p class="title-2 mt-2">Stall is listed and staked</p></li>
+          <li class="reveal bg-ink p-6"><p class="caption-3 text-board">04</p><p class="title-2 mt-2">Class allowed</p></li>
+          <li class="reveal bg-ink p-6"><p class="caption-3 text-board">05</p><p class="title-2 mt-2">Stall on the allowlist</p></li>
+          <li class="reveal bg-ink p-6"><p class="caption-3 text-board">06</p><p class="title-2 mt-2">Within the cap per call</p></li>
+          <li class="reveal bg-ink p-6"><p class="caption-3 text-board">07</p><p class="title-2 mt-2">Within the daily and total caps</p></li>
+          <li class="reveal bg-ink p-6"><p class="caption-3 text-board">08</p><p class="title-2 mt-2">Owner has the balance</p></li>
+        </ol>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <div class="reveal"><h3 class="heading-5 text-board">Signed quotes</h3><p class="body-6 mt-2 text-ticket/80">A payment is bound to a quote the stall signed, so a seller can't be underpaid and nobody can redirect funds.</p></div>
+          <div class="reveal"><h3 class="heading-5 text-board">Escrow with disputes</h3><p class="body-6 mt-2 text-ticket/80">Tasks release only on approval, after a review window, or by an arbiter's ruling. Missed deadlines refund the buyer.</p></div>
+          <div class="reveal"><h3 class="heading-5 text-board">Stake and ratings</h3><p class="body-6 mt-2 text-ticket/80">Sellers stake tUSD8 per stall, which the arbiter can slash. One rating per paid receipt, so reviews can't be faked.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Under the hood: the technical section, all facts from the README -->
+    <section id="tech" class="mx-auto max-w-6xl px-6 py-24" aria-labelledby="tech-h">
+      <p class="caption-3 reveal">Under the hood</p>
+      <h2 id="tech-h" class="heading-2 mt-3 max-w-[900px] reveal">How one payment moves, hop by hop</h2>
+      <p class="body-1-lg mt-6 max-w-[720px] reveal">Four parties, two signatures, one rulebook on chain. This is a real <code class="font-mono">exact</code> payment from the Aevum run: Claude Code buys one case search for 0.001 tUSD8.</p>
+
+      <!-- The cast -->
+      <ul class="cast mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <li class="reveal border-2 border-ink bg-white p-5">
+          <p class="flex items-center gap-2"><span data-icon="logo-claude" data-size="size-6"></span><span data-icon="logo-modelcontextprotocol" data-size="size-6"></span></p>
+          <h3 class="heading-5 mt-3">Agent</h3>
+          <p class="body-6 mt-2">Claude Code, Codex or any MCP client running <code class="font-mono">@clawdford/mcp</code>. Holds only the session key.</p>
+        </li>
+        <li class="reveal border-2 border-ink bg-white p-5">
+          <p class="flex items-center gap-2"><span data-icon="storefront" data-size="size-6"></span></p>
+          <h3 class="heading-5 mt-3">Stall</h3>
+          <p class="body-6 mt-2">Any HTTP route wrapped in the seller SDK's <code class="font-mono">paid()</code> middleware. Answers 402 with a quote it signed.</p>
+        </li>
+        <li class="reveal border-2 border-ink bg-white p-5">
+          <p class="flex items-center gap-2"><span data-icon="gas-pump" data-size="size-6"></span></p>
+          <h3 class="heading-5 mt-3">Facilitator</h3>
+          <p class="body-6 mt-2">Verifies, simulates, then submits. Pays every gas fee, including sellers' voucher claims.</p>
+        </li>
+        <li class="reveal border-2 border-ink bg-board p-5">
+          <p class="flex items-center gap-2"><img src="./brand/qday.svg" alt="QDay" class="h-5 w-auto"><span data-icon="vault" data-size="size-6"></span></p>
+          <h3 class="heading-5 mt-3">AgentVault</h3>
+          <p class="body-6 mt-2">One contract on Aevum. Checks every rule in <code class="font-mono">_charge</code>, then pays the payee minus a 3% fee.</p>
+        </li>
+      </ul>
+
+      <!-- The sequence: four lifelines, one row per hop -->
+      <div class="seq reveal mt-6 border-2 border-ink bg-white px-4 py-8 md:px-0">
+        <div class="seq-heads hidden md:grid" aria-hidden="true"><span>Agent</span><span>Stall</span><span>Facilitator</span><span>AgentVault</span></div>
+        <ol class="seq-rows">
+          <li class="hop" style="--a:1;--b:2"><span class="hop-n">1</span><span class="hop-who">Agent → Stall</span><span class="hop-t"><code>GET /s/cases?q=indemnity</code></span></li>
+          <li class="hop back" style="--a:1;--b:2"><span class="hop-n">2</span><span class="hop-who">Stall → Agent</span><span class="hop-t"><b>402</b> + <code>PAYMENT-REQUIRED</code>: a quote signed by the stall's quote signer</span></li>
+          <li class="hop self" style="--a:1;--b:1"><span class="hop-n">3</span><span class="hop-who">Agent</span><span class="hop-t">Guards: price under <code>BUDGET_PER_CALL</code>, payee = registry = agent card</span></li>
+          <li class="hop" style="--a:1;--b:2"><span class="hop-n">4</span><span class="hop-who">Agent → Stall</span><span class="hop-t">Retry + <code>PAYMENT-SIGNATURE</code>: quote + intent signed by the session key</span></li>
+          <li class="hop" style="--a:2;--b:3"><span class="hop-n">5</span><span class="hop-who">Stall → Facilitator</span><span class="hop-t"><code>POST /verify</code></span></li>
+          <li class="hop" style="--a:3;--b:4"><span class="hop-n">6</span><span class="hop-who">Facilitator → Vault</span><span class="hop-t">Simulate <code>payExact</code>: a refusal here costs nothing</span></li>
+          <li class="hop" style="--a:2;--b:3"><span class="hop-n">7</span><span class="hop-who">Stall → Facilitator</span><span class="hop-t"><code>POST /settle</code></span></li>
+          <li class="hop" style="--a:3;--b:4"><span class="hop-n">8</span><span class="hop-who">Facilitator → Vault</span><span class="hop-t"><code>payExact(quote, quoteSig, intent, intentSig)</code>, gas paid</span></li>
+          <li class="hop self hot" style="--a:4;--b:4"><span class="hop-n">9</span><span class="hop-who">AgentVault</span><span class="hop-t"><code>_charge</code>: revoked? expired? class? allowlist? caps? balance?</span></li>
+          <li class="hop back" style="--a:3;--b:4"><span class="hop-n">10</span><span class="hop-who">Vault → Facilitator</span><span class="hop-t"><code>Paid(receiptId)</code> event, tx <code>0x129b58f5</code></span></li>
+          <li class="hop back" style="--a:1;--b:2"><span class="hop-n">11</span><span class="hop-who">Stall → Agent</span><span class="hop-t"><b>200</b> + the result + <code>PAYMENT-RESPONSE</code></span></li>
+        </ol>
+      </div>
+      <p class="body-6 mt-4 max-w-[720px] reveal">A refusal at any hop costs nothing. A payee mismatch is caught before the agent signs; a cap breach fails in simulation before a transaction is sent. The tool answers with a readable code (<code class="font-mono">PAYEE_MISMATCH</code>, <code class="font-mono">CAP_EXCEEDED</code>, <code class="font-mono">SESSION_REVOKED</code>) and <code class="font-mono">charged: "nothing"</code>.</p>
+
+      <!-- Four ways to pay -->
+      <h3 class="heading-3 mt-24 reveal">Four ways to pay, one rulebook</h3>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="reveal border-2 border-ink bg-white p-5"><span data-icon="receipt" data-size="size-7"></span><p class="caption-3 mt-4">exact</p><h4 class="title-2 mt-1">One call, one price</h4><p class="body-6 mt-2">One payment per call against a seller-signed quote. Case search, a draft judge.</p><p class="caption-5 mt-4 font-mono">0.001 / query</p></div>
+        <div class="reveal border-2 border-ink bg-white p-5"><span data-icon="drop" data-size="size-7"></span><p class="caption-3 mt-4">stream</p><h4 class="title-2 mt-1">Metered use</h4><p class="body-6 mt-2">A payment channel. The agent signs a cumulative voucher per call, the seller claims in batches, the rest is refunded on close.</p><p class="caption-5 mt-4 font-mono">0.002 / 1k tokens</p></div>
+        <div class="reveal border-2 border-ink bg-white p-5"><span data-icon="hourglass" data-size="size-7"></span><p class="caption-3 mt-4">task</p><h4 class="title-2 mt-1">Jobs that take time</h4><p class="body-6 mt-2">Escrow until the result hash is approved. Disputes go to an arbiter; a missed deadline refunds the buyer.</p><p class="caption-5 mt-4 font-mono">0.1 / human review</p></div>
+        <div class="reveal border-2 border-ink bg-white p-5"><span data-icon="key" data-size="size-7"></span><p class="caption-3 mt-4">license</p><h4 class="title-2 mt-1">Buy once, keep</h4><p class="body-6 mt-2">One payment, recorded on chain as <code class="font-mono">licenses[owner][stall]</code>. Then the Claude skill installs.</p><p class="caption-5 mt-4 font-mono">0.2 / skill</p></div>
+      </div>
+      <p class="body-6 mt-4 reveal">All four go through the same <code class="font-mono">_charge</code>, so the caps hold however the agent pays.</p>
+
+      <!-- The stack -->
+      <h3 class="heading-3 mt-24 reveal">The stack</h3>
+      <div class="stack mt-8 border-2 border-ink">
+        <div class="layer reveal"><p class="caption-3">Agent</p><ul>
+          <li><span data-icon="logo-claude"></span>Claude Code plugin + skill</li>
+          <li><span data-icon="logo-modelcontextprotocol"></span>MCP server · 10 tools</li>
+          <li><span data-icon="logo-npm"></span><code>@clawdford/mcp</code></li>
+        </ul></div>
+        <div class="layer reveal"><p class="caption-3">Payments</p><ul>
+          <li><span data-icon="plugs"></span>x402 v2 headers (open standard from Coinbase)</li>
+          <li><span data-icon="signature"></span>EIP-712 quotes and intents</li>
+          <li><span data-icon="seal-check"></span>EIP-3009 + EIP-2612 gasless deposits</li>
+        </ul></div>
+        <div class="layer reveal"><p class="caption-3">Services</p><ul>
+          <li><span data-icon="logo-typescript"></span>TypeScript</li>
+          <li><span data-icon="logo-nodedotjs"></span>Node</li>
+          <li><span data-icon="logo-express"></span>Express</li>
+          <li><span data-icon="logo-sqlite"></span>SQLite rails</li>
+          <li><span data-icon="logo-ollama"></span>Any OpenAI-compatible LLM (Groq, Ollama)</li>
+        </ul></div>
+        <div class="layer reveal"><p class="caption-3">Chain</p><ul>
+          <li><img src="./brand/qday.svg" alt="" class="h-4 w-auto">Aevum testnet · 44005</li>
+          <li><span data-icon="logo-solidity"></span>Solidity</li>
+          <li><span data-icon="logo-openzeppelin"></span>OpenZeppelin 5.1.0</li>
+          <li><span data-icon="logo-ethereum"></span>Shanghai EVM</li>
+          <li><span data-icon="cube"></span>Foundry</li>
+        </ul></div>
+        <div class="layer reveal"><p class="caption-3">Web</p><ul>
+          <li><span data-icon="logo-nextdotjs"></span>Next.js 15</li>
+          <li><span data-icon="logo-react"></span>React</li>
+          <li><span data-icon="logo-tailwindcss"></span>Tailwind 4</li>
+          <li><span data-icon="wallet"></span>viem + MetaMask</li>
+        </ul></div>
+        <div class="layer reveal"><p class="caption-3">Tests</p><ul>
+          <li><span data-icon="flask"></span>Foundry unit, fuzz, invariant, fork</li>
+          <li><span data-icon="logo-vitest"></span>Vitest e2e on anvil</li>
+        </ul></div>
+      </div>
+
+      <!-- Contracts -->
+      <h3 class="heading-3 mt-24 reveal">Contracts on Aevum</h3>
+      <div class="mt-8 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+        <ul class="reveal divide-y divide-ink/20 border-2 border-ink bg-white">
+          <li class="contract"><span data-icon="vault"></span><div><p class="title-3">AgentVault</p><p class="body-6">Balances, sessions and <code class="font-mono">_charge</code>, channels, escrow, licenses</p></div><a href="https://explorer-test.qday.info/address/0x88f4CceafDF6c90664117CC8E0A3bB3C4C275BBE">0x88f4…5BBE</a></li>
+          <li class="contract"><span data-icon="storefront"></span><div><p class="title-3">StallRegistry</p><p class="body-6">Staked listings: price, mode, payee, quote signer; slashing</p></div><a href="https://explorer-test.qday.info/address/0xfBF14819a42dA717b779b6A900DDA461CDBDAD70">0xfBF1…AD70</a></li>
+          <li class="contract"><span data-icon="identification-card"></span><div><p class="title-3">IdentityRegistry</p><p class="body-6">ERC-8004-style seller identity, points at an agent card</p></div><a href="https://explorer-test.qday.info/address/0x3580f1d5Bf7eB3A82a043545e748EA5Be8128bf8">0x3580…8bf8</a></li>
+          <li class="contract"><span data-icon="star"></span><div><p class="title-3">ReputationRegistry</p><p class="body-6">One rating per paid receipt</p></div><a href="https://explorer-test.qday.info/address/0xE93A44e253C7d5697f1b4E480f7F54B1A7dfAfC3">0xE93A…dfC3</a></li>
+          <li class="contract"><span class="qcoin"></span><div><p class="title-3">tUSD8</p><p class="body-6">QDay's test stablecoin, 6 decimals, permit + EIP-3009</p></div><a href="https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483">0x4565…3483</a></li>
+        </ul>
+        <div class="grid content-start gap-4">
+          <div class="reveal border-2 border-ink bg-white p-5">
+            <p class="caption-3">AgentVault bytecode</p>
+            <p class="mt-2 font-mono text-2xl font-medium">22.2 KB <span class="text-base text-ink/60">of 24.576 KB</span></p>
+            <div class="bar mt-3"><span style="width: 90.3%"></span></div>
+            <p class="body-6 mt-2">One deployed contract, split into VaultBase, VaultChannels and VaultTasks.</p>
+          </div>
+          <div class="reveal border-2 border-ink bg-white p-5">
+            <p class="caption-3">Contract test coverage</p>
+            <p class="mt-3 flex justify-between font-mono text-sm"><span>Lines</span><span>99.4%</span></p><div class="bar mt-1"><span style="width: 99.4%"></span></div>
+            <p class="mt-3 flex justify-between font-mono text-sm"><span>Branches</span><span>97.5%</span></p><div class="bar mt-1"><span style="width: 97.5%"></span></div>
+            <p class="body-6 mt-3">107 tests. Invariants: the vault is always fully backed, and no session ever passes its caps, pays a disallowed class or is charged after revoke.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MCP tools -->
+      <h3 class="heading-3 mt-24 reveal">What the agent can do: 10 MCP tools</h3>
+      <ul class="tools mt-8 grid gap-px border-2 border-ink bg-ink sm:grid-cols-2">
+        <li class="reveal"><span data-icon="magnifying-glass"></span><code>market_search</code><p>Stalls from the chain: names, prices, ratings, and whether this pass may pay them</p></li>
+        <li class="reveal"><span data-icon="wallet"></span><code>wallet_status</code><p>Caps, spend so far, balance left, expiry</p></li>
+        <li class="reveal"><span data-icon="lightning"></span><code>call_service</code><p>Calls a stall and pays for it, exact or stream</p></li>
+        <li class="reveal"><span data-icon="key"></span><code>buy_license</code><p>Buys a license stall once</p></li>
+        <li class="reveal"><span data-icon="package"></span><code>download_skill</code><p>Installs a licensed SKILL.md, never overwrites</p></li>
+        <li class="reveal"><span data-icon="hourglass"></span><code>create_task</code><p>Hires a task stall into escrow</p></li>
+        <li class="reveal"><span data-icon="list-checks"></span><code>get_task</code><p>Checks the result against the on-chain hash</p></li>
+        <li class="reveal"><span data-icon="check-circle"></span><code>approve_task</code><p>Releases the escrow, gaslessly</p></li>
+        <li class="reveal"><span data-icon="star"></span><code>rate_service</code><p>Rates a paid receipt</p></li>
+        <li class="reveal"><span data-icon="x-circle"></span><code>close_channels</code><p>Pays the last metered calls and starts refunds</p></li>
+      </ul>
+      <p class="body-6 mt-4 reveal">Every result carries a <code class="font-mono">budget</code> block, so the agent always knows what it has left.</p>
+
+      <!-- Built for Aevum -->
+      <h3 class="heading-3 mt-24 reveal">Built for Aevum's rules</h3>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <li class="rule reveal"><span data-icon="check-circle"></span><div><p class="title-3">Shanghai EVM</p><p class="body-6">OpenZeppelin pinned to 5.1.0, no transient storage. CI scans the bytecode for Cancun opcodes.</p></div></li>
+        <li class="rule reveal"><span data-icon="check-circle"></span><div><p class="title-3">Legacy transactions</p><p class="body-6">Every sender (deploy, facilitator, settler, web wallet) sends type 0.</p></div></li>
+        <li class="rule reveal"><span data-icon="check-circle"></span><div><p class="title-3">Log limits</p><p class="body-6"><code class="font-mono">getLogsChunked</code>: 1,000-block chunks, 6 in parallel.</p></div></li>
+        <li class="rule reveal"><span data-icon="check-circle"></span><div><p class="title-3">No websockets</p><p class="body-6">HTTPS polling everywhere.</p></div></li>
+        <li class="rule reveal"><span data-icon="check-circle"></span><div><p class="title-3">tUSD8</p><p class="body-6">Permit and EIP-3009 for gasless deposits; fork tests run against the real token.</p></div></li>
+        <li class="rule reveal"><span data-icon="check-circle"></span><div><p class="title-3">x402</p><p class="body-6">v2 headers and envelope, CAIP-2 network <code class="font-mono">eip155:44005</code>.</p></div></li>
+      </ul>
+      <p class="mt-10 reveal"><a href="https://github.com/DewashishCodes/clawdford-market-aevum#architecture" class="btn btn-ghost"><span data-icon="github-logo"></span>Full architecture in the README</a></p>
+    </section>
+
+    <!-- Proof -->
+    <section id="proof" class="mx-auto max-w-6xl px-6 py-24" aria-labelledby="proof-h">
+      <p class="caption-3 reveal">Receipts, not promises</p>
+      <h2 id="proof-h" class="heading-2 mt-3 reveal">Proven on QDay Aevum</h2>
+      <dl class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="reveal border-2 border-ink bg-white p-6"><dt class="caption-3">One prompt in Claude Code</dt><dd class="mt-2 font-mono text-3xl font-medium">0.3065</dd><dd class="body-6 mt-1">tUSD8 spent of a 1 tUSD8 budget, across six stalls and all four ways to pay</dd></div>
+        <div class="reveal border-2 border-ink bg-white p-6"><dt class="caption-3">Contract tests</dt><dd class="mt-2 font-mono text-3xl font-medium">107</dd><dd class="body-6 mt-1">unit, fuzz and invariant tests, 99.4% line coverage</dd></div>
+        <div class="reveal border-2 border-ink bg-white p-6"><dt class="caption-3">Stalls live</dt><dd class="mt-2 font-mono text-3xl font-medium">8</dd><dd class="body-6 mt-1">staked on Aevum testnet, one of them a shady fixture agents must refuse</dd></div>
+        <div class="reveal border-2 border-ink bg-white p-6"><dt class="caption-3">Gas paid by agents</dt><dd class="mt-2 font-mono text-3xl font-medium">0</dd><dd class="body-6 mt-1">the facilitator relays every signed payment and pays the gas</dd></div>
+      </dl>
+      <div class="reveal mt-12 border-2 border-ink">
+        <p class="caption-3 border-b-2 border-ink bg-board px-4 py-2">Departures · Nov 25, 2026 · Aevum testnet 44005</p>
+        <ul class="divide-y divide-ink/20 bg-white font-mono text-sm">
+          <li class="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_auto]"><span>Gasless deposit, 1 tUSD8, signed by the owner</span><a class="underline underline-offset-2 hover:bg-board" href="https://explorer-test.qday.info/tx/0x4a38bb882c7c00e6ae56cf4437db6a70e6d98c5796871b504c43e376e32b9511">0x4a38bb88</a></li>
+          <li class="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_auto]"><span>Season pass: 0.2 per call, 1.0 a day, 2.0 total, 2 hours</span><a class="underline underline-offset-2 hover:bg-board" href="https://explorer-test.qday.info/tx/0x3e8b7124366fd16c5fa44901d2df0deafa5dbadf8f10e36367845d02d309329f">0x3e8b7124</a></li>
+          <li class="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_auto]"><span>Exact payment, case search, 0.001 tUSD8</span><a class="underline underline-offset-2 hover:bg-board" href="https://explorer-test.qday.info/tx/0x129b58f5c719eb7e83f4db70397b701cfcbba7daec9210ed5fb6cf8aab50df56">0x129b58f5</a></li>
+          <li class="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_auto]"><span>Stream channel opened for the LexModel chat</span><a class="underline underline-offset-2 hover:bg-board" href="https://explorer-test.qday.info/tx/0x165e9d22ccb14b4a99a69288fea15558ba1a21d4f10196a0bfa698e1d3650746">0x165e9d22</a></li>
+          <li class="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_auto]"><span>Human review released from escrow after approval</span><a class="underline underline-offset-2 hover:bg-board" href="https://explorer-test.qday.info/tx/0x537344bdc35317f3c6bb84a93daaf145a6c5e6784c6b5fe3709a1430c267df1c">0x537344bd</a></li>
+          <li class="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_auto]"><span>Pass revoked with two channels open</span><a class="underline underline-offset-2 hover:bg-board" href="https://explorer-test.qday.info/tx/0xfcf3278a0bdaa3eb1ac3f3a59012081194400a76f294d69f693baed878f362e1">0xfcf3278a</a></li>
+          <li class="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_auto]"><span>Unused deposit back to the owner</span><a class="underline underline-offset-2 hover:bg-board" href="https://explorer-test.qday.info/tx/0x8f162deb8f8b7c61ca6af77f516b2561b295a95f6520491f78ce2f8822cc39d8">0x8f162deb</a></li>
+        </ul>
+        <p class="caption-5 border-t-2 border-ink bg-ticket px-4 py-2">All transactions in the <a class="underline" href="https://github.com/DewashishCodes/clawdford-market-aevum/blob/main/docs/demo-runs/2026-11-25-aevum.md">run record</a>. Testnet only; tUSD8 has no value.</p>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install" class="border-y-2 border-ink bg-board py-24" aria-labelledby="install-h">
+      <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2">
+        <div>
+          <h2 id="install-h" class="heading-2 reveal">Board in two lines</h2>
+          <p class="body-1-lg mt-6 max-w-[560px] reveal">In Claude Code, add the market and install the plugin. It asks for the session key and id from the owner console, and keeps the key in your system's secure store.</p>
+          <p class="body-6 mt-6 max-w-[560px] reveal">Any other MCP client: run <code class="font-mono">npx -y @clawdford/mcp</code> with <code class="font-mono">SESSION_KEY</code>, <code class="font-mono">SESSION_ID</code> and <code class="font-mono">FACILITATOR_URL</code> in its environment.</p>
+        </div>
+        <div class="grid content-start gap-4">
+          <div class="reveal border-2 border-ink bg-ink text-ticket">
+            <div class="flex items-center justify-between gap-4 px-4 py-3"><code class="font-mono text-sm">/plugin marketplace add DewashishCodes/clawdford-market-aevum</code><button class="copy btn btn-board shrink-0 !px-3 !py-2 button-sm" data-copy="/plugin marketplace add DewashishCodes/clawdford-market-aevum">Copy</button></div>
+          </div>
+          <div class="reveal border-2 border-ink bg-ink text-ticket">
+            <div class="flex items-center justify-between gap-4 px-4 py-3"><code class="font-mono text-sm">/plugin install clawdford@clawdford-market</code><button class="copy btn btn-board shrink-0 !px-3 !py-2 button-sm" data-copy="/plugin install clawdford@clawdford-market">Copy</button></div>
+          </div>
+          <div class="reveal border-2 border-ink bg-ink text-ticket">
+            <div class="flex items-center justify-between gap-4 px-4 py-3"><code class="font-mono text-sm">npx -y @clawdford/mcp</code><button class="copy btn btn-board shrink-0 !px-3 !py-2 button-sm" data-copy="npx -y @clawdford/mcp">Copy</button></div>
+          </div>
+          <p class="caption-5" role="status" aria-live="polite" id="copy-status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-3xl px-6 py-24" aria-labelledby="faq-h">
+      <h2 id="faq-h" class="heading-2 reveal">Questions at the counter</h2>
+      <div class="mt-12 divide-y-2 divide-ink border-y-2 border-ink">
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-4 title-2">Is this real money?<span class="plus font-mono text-2xl" aria-hidden="true">+</span></summary><p class="body-3 mt-4">No. Everything runs on QDay Aevum testnet with tUSD8, a test token with no value. The contracts and flows are the same ones a mainnet version would use.</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-4 title-2">What if the agent's key leaks?<span class="plus font-mono text-2xl" aria-hidden="true">+</span></summary><p class="body-3 mt-4">The key can only spend inside its pass: under the caps, before the end date, at allowed stalls. You revoke it in one transaction and the next payment fails on chain.</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-4 title-2">Which agents does it work with?<span class="plus font-mono text-2xl" aria-hidden="true">+</span></summary><p class="body-3 mt-4">Any MCP client. There is a Claude Code plugin, and <code class="font-mono">npx -y @clawdford/mcp</code> works in Codex, Cursor and others.</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-4 title-2">Who pays the gas?<span class="plus font-mono text-2xl" aria-hidden="true">+</span></summary><p class="body-3 mt-4">The facilitator. Agents and owners sign messages; the facilitator relays them and pays the gas, including sellers' claims. Deposits are gasless too, through EIP-3009.</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-4 title-2">What is x402?<span class="plus font-mono text-2xl" aria-hidden="true">+</span></summary><p class="body-3 mt-4">An open standard for paying over HTTP: a service answers 402 Payment Required with a quote, the client retries with a signed payment. We use the v2 headers, with vault payments inside.</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-4 title-2">How do I sell on it?<span class="plus font-mono text-2xl" aria-hidden="true">+</span></summary><p class="body-3 mt-4">Register an identity with an agent card, wrap your route in the seller SDK's <code class="font-mono">paid()</code> middleware, pass the 402 check, then stake and list your stall.</p></details>
+        <details class="group py-6"><summary class="flex cursor-pointer items-center justify-between gap-4 title-2">Why Aevum?<span class="plus font-mono text-2xl" aria-hidden="true">+</span></summary><p class="body-3 mt-4">tUSD8 supports permit and EIP-3009, which makes gasless deposits and relayed payments simple. The contracts follow Aevum's rules: Shanghai bytecode, legacy transactions and chunked log reads.</p></details>
+      </div>
+    </section>
+
+    <!-- Meet the developer (from the public GitHub profile) -->
+    <section id="dev" class="mx-auto max-w-6xl px-6 py-24" aria-labelledby="dev-h">
+      <p class="caption-3 reveal">Meet the developer</p>
+      <div class="reveal mt-6 grid gap-8 border-2 border-ink bg-white p-6 md:grid-cols-[auto_1fr] md:p-10">
+        <div class="relative w-40 self-start md:w-52">
+          <div class="aspect-square w-full overflow-hidden rounded-full border-2 border-ink"><img src="https://avatars.githubusercontent.com/u/176646422?v=4&amp;s=416" alt="Dewashish Lambore" width="208" height="208" loading="lazy" class="size-full scale-[1.12] object-cover"></div>
+          <span class="absolute -bottom-3 -right-3 border-2 border-ink bg-board px-2 py-1 caption-3">Solo build</span>
+        </div>
+        <div>
+          <h2 id="dev-h" class="heading-2">Dewashish Lambore</h2>
+          <p class="body-1-lg mt-3">"I code to create value for the end-consumer."</p>
+          <p class="chip mt-5">
+            <svg class="h-3.5 w-auto border border-ink/30" viewBox="0 0 30 20" role="img" aria-label="India"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width="0.6"/><circle cx="15" cy="10" r="0.5" fill="#000080"/></svg>
+            <span data-icon="arrow-right" data-size="size-4"></span><span data-icon="globe-simple" data-size="size-4"></span>From India to the world
+          </p>
+          <p class="body-3 mt-6 max-w-[620px]">Designed and built every part of Clawdford Market for the Aevum Builder Challenge #1: the contracts, the facilitator, the SDKs, the MCP server and plugin, the web app and this page, pairing with Claude Code throughout.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a class="btn btn-board" href="https://github.com/DewashishCodes"><span data-icon="github-logo"></span>GitHub</a>
+            <a class="btn btn-ghost" href="https://dewashish-portfolio.pages.dev"><span data-icon="globe-simple"></span>Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="mx-auto max-w-6xl px-6 pb-24" aria-labelledby="cta-h">
+      <div class="reveal nameboard grid items-center gap-8 px-8 py-12 md:grid-cols-[1fr_auto]">
+        <h2 id="cta-h" class="heading-2">Give your agent<br>a budget, not a wallet</h2>
+        <div class="flex flex-wrap gap-3">
+          <a href="#install" class="btn border-ink bg-ink text-board hover:bg-ticket hover:text-ink">Install the Claude Code plugin <span data-icon="arrow-up" aria-hidden="true"></span></a>
+          <a href="https://github.com/DewashishCodes/clawdford-market-aevum" class="btn btn-ghost"><span data-icon="github-logo"></span>Star on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t-2 border-ink bg-ink py-12 text-ticket">
+    <div class="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-[1fr_auto]">
+      <div>
+        <p class="font-sign text-2xl font-bold uppercase tracking-wide">Clawdford<span class="bg-board px-1 text-ink">Market</span></p>
+        <p class="body-6 mt-2 max-w-[560px] text-ticket/70">Built for the Aevum Builder Challenge #1 (QDay), track Native AI Assistants. MIT licensed. Testnet only. This page sets no cookies and runs no trackers.</p>
+      </div>
+      <ul class="grid content-start gap-2 body-6">
+        <li><a class="underline underline-offset-2 hover:text-board" href="https://github.com/DewashishCodes/clawdford-market-aevum">GitHub</a></li>
+        <li><a class="underline underline-offset-2 hover:text-board" href="https://www.npmjs.com/package/@clawdford/mcp">npm: @clawdford/mcp</a></li>
+        <li><a class="underline underline-offset-2 hover:text-board" href="https://explorer-test.qday.info/address/0x88f4CceafDF6c90664117CC8E0A3bB3C4C275BBE">AgentVault on the explorer</a></li>
+      </ul>
+      <p class="caption-5 text-ticket/60 md:col-span-2">Pixel Clawd drawn with the <a class="underline" href="https://github.com/CodeChrisB/MyClawd">MyClawd</a> toolkit by CodeChrisB, used with permission. Clawd is Anthropic's character, used here as a non commercial fan tribute; this project is not affiliated with or endorsed by Anthropic.</p>
+    </div>
+  </footer>
+</body>
+</html>
