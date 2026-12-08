@@ -58,9 +58,12 @@ services/facilitator/  /supported /verify /settle /claim /close /activity, SQLit
 services/sellers/   demo stalls 1 to 8 on one server, seed script
 mcp/                MCP server (stdio) for Claude Code and Codex; holds only the session key
 web/                Next.js app: market, owner console, seller onboarding, tasks, activity
+claude-plugin/      Claude Code plugin: the MCP server, a "how to shop" skill, /clawdford:budget
+market/<chainId>/   static stall catalog and agent cards the chain points at (D23)
 tools/              Shanghai bytecode checker
-docs/               PRD, phases, progress, decisions, QDay notes
+docs/               PRD, phases, progress, decisions, QDay notes, demo run records
 deployments/        <chainId>.json written by the deploy script
+PRODUCT.md          product context for design work on the web app
 ```
 
 ## Run it
