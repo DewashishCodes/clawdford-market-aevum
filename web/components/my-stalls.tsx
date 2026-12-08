@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Badge, Stars, Stat, TxLink } from "@/components/ui";
 import { ago, tusd } from "@/lib/format";
 import { useWallet } from "@/lib/wallet";
+import { Loader } from "./loader";
 
 interface SellerData {
   feeBps: number;
@@ -36,7 +37,9 @@ export function MyStalls() {
     };
   }, [w.account]);
 
-  if (!w.account || !data || data.stalls.length === 0) return null;
+  if (!w.account) return null;
+  if (!data) return <Loader label="Loading your stalls" />;
+  if (data.stalls.length === 0) return null;
   const nameOf = (id: string) => data.stalls.find((s) => s.id === id)?.name ?? `Stall ${id}`;
   const now = Date.now() / 1000;
 

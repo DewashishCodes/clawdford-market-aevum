@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Badge, PageTitle } from "@/components/ui";
 import { tusd } from "@/lib/format";
 import { errorText } from "@/lib/wallet";
+import { Loader } from "@/components/loader";
 
 interface Task {
   taskId: string;
@@ -158,6 +159,13 @@ export default function Tasks() {
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+            {!tasks && (
+              <tr>
+                <td className="p-4" colSpan={6}>
+                  <Loader label="Loading tasks" />
+                </td>
+              </tr>
+            )}
             {tasks?.length === 0 && (
               <tr>
                 <td className="px-5 py-4 text-zinc-500" colSpan={6}>
