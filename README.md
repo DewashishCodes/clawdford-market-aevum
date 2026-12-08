@@ -39,6 +39,7 @@ Named after Crawford Market in Mumbai: one roof, hundreds of stalls, open prices
 | What | Where |
 |---|---|
 | Demo video (3 to 5 min) | _link added before submission_ |
+| Landing page | [clawdford-market.pages.dev](https://clawdford-market.pages.dev) |
 | Every workflow run on Aevum with real tUSD8, with explorer links | [docs/demo-runs/2026-11-25-aevum.md](docs/demo-runs/2026-11-25-aevum.md) |
 | A headless Claude Code agent shopping six stalls from one prompt | [docs/demo-runs/2026-11-25-fork.md](docs/demo-runs/2026-11-25-fork.md) |
 | The one function that keeps agents in budget | [`_charge` in `contracts/src/vault/VaultBase.sol`](contracts/src/vault/VaultBase.sol) |
