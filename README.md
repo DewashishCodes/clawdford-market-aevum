@@ -104,18 +104,18 @@ flowchart TB
         CX["Codex, Cursor,<br/>any MCP client"]
     end
 
-    subgraph Agent["mcp/ (npx @clawdford/mcp)"]
+    subgraph AgentSide["mcp package, npx clawdford/mcp"]
         MCP["MCP server, stdio<br/>holds the session key only<br/>10 tools"]
         BUY["packages/sdk buyer<br/>payingFetch + guards"]
     end
 
     subgraph Sellers["services/sellers"]
-        SELL["8 demo stalls<br/>packages/sdk seller: paid() middleware"]
+        SELL["8 demo stalls<br/>seller SDK paid middleware"]
         SETTLE["settler: claims vouchers,<br/>submits task results"]
-        LLM["any OpenAI-compatible LLM<br/>(Groq, Ollama)"]
+        LLM["any OpenAI-compatible LLM<br/>Groq or Ollama"]
     end
 
-    FAC["services/facilitator<br/>/verify /settle /claim /close<br/>/approve /deposit /activity<br/>pays gas, SQLite rails"]
+    FAC["Facilitator<br/>verify, settle, claim, close,<br/>approve, deposit, activity<br/>pays gas, SQLite rails"]
 
     subgraph Chain["QDay Aevum testnet, chain 44005"]
         VAULT["AgentVault<br/>balances, sessions, _charge<br/>channels, escrow, licenses"]
@@ -125,9 +125,9 @@ flowchart TB
         TUSD["tUSD8"]
     end
 
-    WEB["web/ Next.js<br/>market, owner console,<br/>sell, tasks, activity"]
-    OWNER["👤 Owner<br/>MetaMask"]
-    META[("market/44005/<br/>catalog + agent cards")]
+    WEB["Web app, Next.js<br/>market, owner console,<br/>sell, tasks, activity"]
+    OWNER["Owner<br/>MetaMask"]
+    META[("Static catalog<br/>and agent cards")]
 
     CC --> MCP
     CX --> MCP
@@ -144,7 +144,7 @@ flowchart TB
     VAULT --- REP
     OWNER --> WEB
     WEB -- "deposit, sessions, revoke" --> VAULT
-    WEB -- "chunked eth_getLogs, polling" --> Chain
+    WEB -. "chunked eth_getLogs, polling" .-> VAULT
     ID -. "URI" .-> META
     STALLS -. "metadataURI" .-> META
 ```
@@ -179,13 +179,14 @@ A refusal at any step costs nothing: a payee mismatch is caught before the agent
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Open: openChannel (deposit is _charged)
-    Open --> Open: each call: agent signs Voucher(cumulative)<br/>seller claims in batches
-    Open --> Open: topUp (_charged)
-    Open --> Closing: requestClose by owner or agent,<br/>or the session is revoked
-    Closing --> Closing: seller can still claim signed vouchers
-    Closing --> Closed: finalizeClose after the window (10 min)
-    Closed --> [*]: unused deposit back to the owner's balance
+    [*] --> Open : openChannel, deposit is charged
+    Open --> Open : each call, agent signs a cumulative voucher
+    Open --> Open : seller claims vouchers in batches
+    Open --> Open : topUp, charged
+    Open --> Closing : requestClose by owner or agent, or session revoked
+    Closing --> Closing : seller can still claim signed vouchers
+    Closing --> Closed : finalizeClose after the 10 minute window
+    Closed --> [*] : unused deposit back to the owner
 ```
 
 ## The safety model
@@ -199,12 +200,12 @@ flowchart LR
     E -- no --> SA{"stall active?"}
     SA -- yes --> C{"category<br/>allowed?"}
     C -- yes --> AL{"allowlist<br/>ok?"}
-    AL -- yes --> PP{"≤ per-payment<br/>cap?"}
-    PP -- yes --> D{"≤ daily cap?<br/>(UTC day)"}
-    D -- yes --> T{"≤ total cap?"}
+    AL -- yes --> PP{"within<br/>per-payment cap?"}
+    PP -- yes --> D{"within daily cap?<br/>UTC day"}
+    D -- yes --> T{"within<br/>total cap?"}
     T -- yes --> B{"owner<br/>balance?"}
-    B -- yes --> OK["✅ update counters, pay"]
-    R -- yes --> X["❌ revert, nothing moves"]
+    B -- yes --> OK["update counters, pay"]
+    R -- yes --> X["revert, nothing moves"]
     E -- yes --> X
     SA -- no --> X
     C -- no --> X
