@@ -55,6 +55,8 @@ jobs:
           pnpm --filter @clawdford/mcp build
           # Without a session it must fail on the missing SESSION_ID, which proves the bundle loads all its imports.
           node mcp/dist/index.js 2>&1 | grep -q "SESSION_ID is not set"
+      - name: Landing build
+        run: pnpm --filter @clawdford/landing build
       - name: Web build
         run: pnpm --filter @clawdford/web build
         env:
