@@ -431,9 +431,9 @@ Design: clean and legible, one accent color, works in light and dark, mobile OK.
 
 ## 14. Submission checklist
 
-- [ ] Public GitHub repo, MIT `LICENSE`, `NOTICE.md` (starter kit attribution if used, all deps)
+- [x] Public GitHub repo, MIT `LICENSE`, `NOTICE.md` (starter kit attribution if used, all deps)
 - [ ] README: problem, solution, architecture diagram, core workflows, tech stack, how to run (fork and Aevum), contract addresses + source commit link, demo video link, live URL
-- [ ] Evidence of Aevum use: addresses, explorer links to real tUSD8 payments, deploy block
+- [x] Evidence of Aevum use: addresses, explorer links to real tUSD8 payments, deploy block
 - [ ] Live deployment: web URL + facilitator/sellers running, or Docker image
 - [ ] Demo video (3 to 5 minutes)
 - [ ] DoraHacks BUIDL submitted to the Aevum Builder Challenge #1, track Native AI Assistants
