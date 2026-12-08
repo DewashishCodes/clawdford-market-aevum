@@ -4,7 +4,7 @@
 
 Built for the Aevum Builder Challenge #1 (QDay), track Native AI Assistants. Settles on the QDay Aevum testnet (chain ID 44005) in tUSD8. Named after Crawford Market in Mumbai: one roof, hundreds of stalls, open prices.
 
-> Status: every workflow ran on the Aevum testnet with real tUSD8 (Nov 25, [run with explorer links](docs/demo-runs/2026-11-25-aevum.md)). Contracts, x402 facilitator, SDKs, 8 demo stalls, MCP server and web app are done (phases 0 to 10 part 2); hosting and the submission are next. See [docs/PHASES.md](docs/PHASES.md) and [docs/PROGRESS.md](docs/PROGRESS.md).
+> Status (Dec 8): every workflow ran on the Aevum testnet with real tUSD8 (Nov 25, [run with explorer links](docs/demo-runs/2026-11-25-aevum.md)). Contracts, x402 facilitator, SDKs, 8 demo stalls, MCP server, Claude Code plugin and web app are done, and the web app has its final "Season Pass" design. The submission (demo video, DoraHacks page) is next. See [docs/PHASES.md](docs/PHASES.md) and [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## The problem
 
