@@ -31,7 +31,7 @@ export default async function Home() {
         <Nameboard />
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="sign text-5xl leading-[0.95] normal-case sm:text-6xl">Give your agent a budget, not a wallet.</p>
+            <p className="font-sign text-5xl leading-[0.95] font-extrabold tracking-wide text-balance sm:text-6xl">Give your agent a budget, not a wallet.</p>
             <p className="mt-5 max-w-md text-lg">
               AI agents pay for models, data, skills and human review per request, in tUSD8. You issue the pass: caps, classes and an end date, enforced by the AgentVault contract. Cancel it and the next payment fails.
             </p>

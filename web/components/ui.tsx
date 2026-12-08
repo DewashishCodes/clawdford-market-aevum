@@ -70,7 +70,7 @@ export function Bar({ used, cap, label }: { used: bigint; cap: bigint; label: st
 
 export function PageTitle({ title, sub }: { title: string; sub?: string }) {
   return (
-    <div className="mb-8 border-b-[6px] border-ink pb-3">
+    <div className="mb-8 flex-1 border-b-[6px] border-ink pb-3">
       <h1 className="sign text-5xl sm:text-6xl">{title}</h1>
       {sub && <p className="mt-2 max-w-3xl text-lg">{sub}</p>}
     </div>
@@ -86,7 +86,7 @@ export function Nameboard() {
           <div lang="mr" className="font-deva text-2xl leading-tight font-bold sm:text-4xl">
             क्लॉडफर्ड मार्केट
           </div>
-          <h1 className="sign mt-1 text-[clamp(3rem,10vw,8.25rem)] leading-[0.9]">Clawdford Market</h1>
+          <h1 className="sign mt-1 text-[clamp(2.75rem,7.4vw,6.75rem)] leading-[0.9]">Clawdford Market</h1>
         </div>
         <div className="hidden border-4 border-ink px-3 py-2 text-center sm:block">
           <div className="sign text-4xl">CFM</div>
