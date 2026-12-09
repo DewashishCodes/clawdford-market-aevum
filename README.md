@@ -17,6 +17,7 @@
 </p>
 
 <p align="center">
+  <a href="https://youtu.be/j8J37zrDX8c">Demo video</a> ·
   <a href="#for-judges">For judges</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#architecture">Architecture</a> ·
@@ -36,9 +37,14 @@ Named after Crawford Market in Mumbai: one roof, hundreds of stalls, open prices
 
 ## For judges
 
+<p align="center">
+  <a href="https://youtu.be/j8J37zrDX8c"><img src="docs/assets/demo-thumbnail.jpg" alt="Watch the demo video on YouTube: Clawdford Market, a budget, not a wallet. 4 min 26 s." width="80%"></a><br>
+  <sub>Watch the 4 min demo on YouTube</sub>
+</p>
+
 | What | Where |
 |---|---|
-| Demo video (3 to 5 min) | _link added before submission_ |
+| Demo video (4 min 26 s) | [youtu.be/j8J37zrDX8c](https://youtu.be/j8J37zrDX8c) |
 | Landing page | [clawdford-market.pages.dev](https://clawdford-market.pages.dev) |
 | Every workflow run on Aevum with real tUSD8, with explorer links | [docs/demo-runs/2026-11-25-aevum.md](docs/demo-runs/2026-11-25-aevum.md) |
 | A headless Claude Code agent shopping six stalls from one prompt | [docs/demo-runs/2026-11-25-fork.md](docs/demo-runs/2026-11-25-fork.md) |
