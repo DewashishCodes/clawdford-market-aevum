@@ -13,6 +13,7 @@ import phHourglass from "@phosphor-icons/core/assets/regular/hourglass.svg?raw";
 import phKey from "@phosphor-icons/core/assets/regular/key.svg?raw";
 import phGithubLogo from "@phosphor-icons/core/assets/regular/github-logo.svg?raw";
 import phStar from "@phosphor-icons/core/assets/regular/star.svg?raw";
+import phPlay from "@phosphor-icons/core/assets/fill/play-fill.svg?raw";
 import phArrowRight from "@phosphor-icons/core/assets/regular/arrow-right.svg?raw";
 import phArrowLeft from "@phosphor-icons/core/assets/regular/arrow-left.svg?raw";
 import phCode from "@phosphor-icons/core/assets/regular/code.svg?raw";
@@ -53,6 +54,7 @@ export const ICONS: Record<string, string> = {
   "key": phKey,
   "github-logo": phGithubLogo,
   "star": phStar,
+  "play": phPlay,
   "arrow-right": phArrowRight,
   "arrow-left": phArrowLeft,
   "code": phCode,

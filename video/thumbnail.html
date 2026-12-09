@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clawdford Market YouTube thumbnail</title>
+<!-- 1280x720 YouTube thumbnail in the film's dusk look. Render: see the Commands note in CLAUDE.md. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--amber:#ffb547;--cream:#f4ecdc;--board:#f6c700;--ink:#111;--stamp:#a3241f}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden}
+body{position:relative;background:#0a0b1c;font-family:"Barlow Condensed",sans-serif;color:var(--cream)}
+.abs{position:absolute}
+.aur{position:absolute;inset:-20%;filter:blur(70px) saturate(1.15);opacity:.95}
+.aur i{position:absolute;border-radius:50%}
+.horizon{position:absolute;left:-10%;right:-10%;bottom:-40%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,120,.7),rgba(224,103,58,.5) 45%,rgba(122,52,140,.3) 70%,transparent 100%);filter:blur(24px)}
+.cond{font-weight:800;text-transform:uppercase}
+.mono{font-family:"IBM Plex Mono",monospace}
+</style>
+</head>
+<body>
+<div class="aur"><i style="width:620px;height:480px;left:5%;top:0;background:#5b3df5"></i><i style="width:560px;height:440px;left:48%;top:8%;background:#1f8a83"></i><i style="width:520px;height:440px;left:30%;top:46%;background:#e0673a"></i><i style="width:360px;height:320px;left:70%;top:52%;background:#ffb547"></i></div>
+<div class="horizon"></div>
+<svg class="abs" style="left:0;top:0;width:1280px;height:80px" viewBox="0 0 1920 120" id="bunt"></svg>
+<div class="abs" style="inset:0;background:radial-gradient(closest-side,transparent 70%,rgba(0,0,0,.45))"></div>
+
+<!-- the pass, tilted, behind the headline -->
+<div class="abs" style="left:812px;top:236px;width:540px;height:400px;background:var(--cream);color:var(--ink);border-radius:6px;box-shadow:0 40px 90px rgba(0,0,0,.6);transform:rotate(-6deg);overflow:hidden">
+  <div style="height:78px;background:var(--board);border-bottom:4px solid var(--ink);display:flex;align-items:center;padding:0 30px"><span class="cond" style="font-size:44px">Agent season pass</span></div>
+  <div style="position:absolute;left:0;top:78px;bottom:0;width:20px;background:repeating-linear-gradient(var(--ink) 0 12px,transparent 12px 24px)"></div>
+  <div style="padding:26px 30px 0 50px;display:grid;grid-template-columns:170px 1fr;row-gap:16px;font-size:30px">
+    <span class="cond" style="font-weight:600;color:#6b6152">Per payment</span><span class="mono">≤ 0.20</span>
+    <span class="cond" style="font-weight:600;color:#6b6152">Per day</span><span class="mono">≤ 1.00</span>
+    <span class="cond" style="font-weight:600;color:#6b6152">Whole pass</span><span class="mono">≤ 2.00 tUSD8</span>
+  </div>
+  <div class="cond" style="position:absolute;right:110px;bottom:40px;border:6px solid var(--stamp);color:var(--stamp);font-size:40px;padding:4px 16px;transform:rotate(-8deg)">Owner can cancel</div>
+</div>
+<img class="abs" src="assets/sprites/hi.png" style="left:1130px;top:140px;width:138px;image-rendering:pixelated;transform:rotate(6deg)" alt="">
+
+<!-- nameboard + headline -->
+<div class="abs cond" style="left:64px;top:104px;background:var(--board);color:var(--ink);font-size:40px;padding:6px 20px 2px;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)">Clawdford Market</div>
+<div class="abs cond" style="left:64px;top:206px;font-size:50px;line-height:1;color:var(--amber);font-weight:600;letter-spacing:.02em;text-shadow:0 4px 20px rgba(0,0,0,.5)">AI agents that pay per request</div>
+<div class="abs cond" style="left:58px;top:290px;font-size:146px;line-height:.88;text-shadow:0 10px 40px rgba(0,0,0,.55)">A budget,<br><span style="color:var(--board)">not a wallet.</span></div>
+
+<script>
+const cols=["#c8383a","#1f8a83","#ffb547","#f4ecdc","#e0673a","#6a5acd"];let p=`<path d="M0 30 Q960 110 1920 30" stroke="#f4ecdc" stroke-opacity=".5" stroke-width="2" fill="none"/>`;
+for(let i=0;i<32;i++){const x=30+i*60,y=30+80*(1-((x-960)/960)**2)*.5+8;p+=`<path d="M${x-22} ${y-6} L${x+22} ${y-6} L${x} ${y+40} Z" fill="${cols[i%cols.length]}" opacity=".9"/>`}
+document.getElementById("bunt").innerHTML=p;
+</script>
+</body>
+</html>
