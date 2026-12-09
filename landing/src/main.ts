@@ -324,3 +324,16 @@ for (const b of document.querySelectorAll<HTMLButtonElement>(".copy")) {
     setTimeout(() => { b.textContent = "Copy"; }, 1600);
   });
 }
+
+// Demo video: swap the poster link for the YouTube player on click, so nothing loads from YouTube before that
+const demo = document.getElementById("demo-player");
+demo?.addEventListener("click", (e) => {
+  e.preventDefault();
+  const frame = document.createElement("iframe");
+  frame.src = `https://www.youtube-nocookie.com/embed/${demo.dataset.yt}?autoplay=1&rel=0`;
+  frame.title = "Clawdford Market demo video";
+  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  frame.className = "aspect-video w-full block";
+  demo.replaceWith(frame);
+});
