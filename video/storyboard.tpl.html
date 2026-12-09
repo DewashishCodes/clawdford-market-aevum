@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clawdford Demo Storyboard</title>
+<meta name="claude:search" content="Storyboard for the {{RUNTIME}} demo video of Clawdford Market, where AI agents pay per request in tUSD8 on the Aevum testnet. {{SHOTS}} full-frame stills in three looks (market at dusk, isometric engineering sheets, the real product on a dark stage), each with timing, motion, sound and voiceover, plus a music cue sheet and a 20 second teaser plan. Like a film storyboard or shot list.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a production storyboard for the owner to approve before anything is recorded
+   IDEA a film's shot book: full-frame stills down the left, the shot's notes typed beside them
+   PICTURE the {{SHOTS}} stills themselves, rendered from the real scene code at 1920x1080
+   COLOUR paper #f5f3ec and ink, with the three looks as colour keys: dusk violet, cobalt, stage black; board yellow only as a marker
+   TYPE Barlow Condensed headings, Inter text, IBM Plex Mono for times and numbers
+   LAYOUT dusk header with the runtime strip; shots as still + notes rows; cue sheet and teaser at the end; one column under 1000px */
+:root{color-scheme:light;--paper:#f5f3ec;--ink:#1b1e2b;--mute:#5d6275;--dusk:#2a2350;--night:#12162b;--amber:#ffb547;--cobalt:#2346d6;--stage:#0c0f15;--teal:#1f8a83;--board:#f6c700;--rule:#d9d6cb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1320px;margin:0 auto}
+header{background:radial-gradient(900px 500px at 90% 120%,rgba(255,181,71,.45),transparent 60%),linear-gradient(180deg,var(--night),var(--dusk));color:#f4ecdc}
+.eyebrow{font:600 15px/1 "IBM Plex Mono",monospace;color:var(--amber)}
+h1{font:800 clamp(40px,6vw,64px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:12px 0 14px}
+.lede{max-width:72ch;font-size:17px;margin:0;color:#e9dfcf}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0;font-size:15px}
+.facts b{font:600 18px "IBM Plex Mono",monospace;color:#fff;display:block}
+.strip{display:flex;height:40px;gap:2px;margin-top:8px}
+.strip a{display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font:600 12px "IBM Plex Mono",monospace;border-radius:2px;overflow:hidden}
+.strip a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.w-market{background:#5b4aa8}.w-drawing{background:var(--cobalt)}.w-stage{background:#2b313d}.w-live{background:var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;border-radius:2px;background:var(--c)}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.looks figure{margin:0}
+.looks img{width:100%;display:block;border-radius:6px;box-shadow:0 14px 34px rgba(27,30,43,.18)}
+.looks figcaption{margin-top:12px;font-size:15px}
+.looks figcaption b{display:block;font:800 24px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-bottom:4px}
+h2.sec{font:800 40px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 20px}
+h2.chap{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;font:800 34px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:56px 0 22px;padding-top:18px;border-top:3px solid var(--ink)}
+h2.chap small{font:500 15px "IBM Plex Mono",monospace;color:var(--mute);text-transform:none}
+.shot{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:40px}
+.shot img{width:100%;display:block;border-radius:6px;box-shadow:0 18px 40px rgba(27,30,43,.22)}
+.head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.head b{font:800 40px/1 "Barlow Condensed",sans-serif}
+.tc,.dur{font:500 16px "IBM Plex Mono",monospace;white-space:nowrap}
+.dur{color:var(--mute)}
+.chip{color:#fff;font:600 13px/1 Inter,sans-serif;padding:6px 10px;border-radius:999px}
+.what{font-size:17px;font-weight:500;margin:14px 0 10px}
+dl{margin:0;display:grid;grid-template-columns:76px 1fr;gap:6px 12px;font-size:15px}
+dt{font:600 13px/1.9 "IBM Plex Mono",monospace;color:var(--cobalt);text-transform:uppercase}
+dd{margin:0}
+blockquote{margin:16px 0 0;padding:14px 16px;background:#fff;border-left:5px solid var(--board);font-size:16px;border-radius:0 6px 6px 0}
+blockquote span{display:block;font:600 12px "IBM Plex Mono",monospace;color:var(--mute);margin-bottom:4px;text-transform:uppercase}
+.cue{width:100%;border-collapse:collapse;font-size:15px}
+.cue th,.cue td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.cue th{font:600 13px "IBM Plex Mono",monospace;text-transform:uppercase;color:var(--mute)}
+.cue td:first-child{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.scroll{overflow-x:auto}
+.teaser{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.teaser div{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:12px}
+.teaser img{width:100%;border-radius:4px;display:block;margin-bottom:8px}
+.teaser b{font:600 13px "IBM Plex Mono",monospace;color:var(--cobalt);display:block}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;font-size:15px}
+.notes p{margin:0;padding-top:10px;border-top:2px solid var(--ink)}
+.dark{background:var(--stage);color:#e6e6e3}
+.dark h2.sec{color:#fff}
+@media(max-width:1000px){.shot{grid-template-columns:minmax(0,1fr)}.looks{grid-template-columns:minmax(0,1fr)}.teaser{grid-template-columns:repeat(3,minmax(0,1fr))}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.teaser{grid-template-columns:repeat(2,minmax(0,1fr))}.strip a{font-size:0}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <div class="eyebrow">Clawdford Market, demo video, draft 4</div>
+  <h1>Storyboard</h1>
+  <p class="lede">Every frame below is rendered from the scene code that will make the final video, at full 1920×1080. Product shots use real screenshots of the app running on Aevum; the live parts get recorded for real and replace them, frame for frame. The yellow and black stay where they belong: inside the product, and as a marker.</p>
+  <div class="facts"><span><b>{{RUNTIME}}</b>runtime</span><span><b>{{SHOTS}}</b>shots</span><span><b>{{WORDS}}</b>voiceover words</span><span><b>{{BPM}} BPM</b>cuts on the beat</span><span><b>1920×1080</b>30 fps</span></div>
+  <nav class="strip" aria-label="Shots on the timeline">{{STRIP}}</nav>
+  <div class="legend"><span style="--c:#5b4aa8">Market at dusk</span><span style="--c:#2346d6">Engineering sheet</span><span style="--c:#2b313d">Product stage</span><span style="--c:#1f8a83">Live capture</span></div>
+</div></header>
+
+<section class="band" style="background:#06070b;color:#e6e6e3"><div class="in">
+  <h2 class="sec" style="color:#fff">Motion preview, 18 seconds</h2>
+  <p style="max-width:80ch;margin:0 0 18px;color:#c9cbd3">Shots 10 to 12, rendered by the real pipeline at 1920×1080, 30 fps, no sound. The camera follows the cursor and zooms into each click, the cursor glides on eased curves with a press and ripple, the signature sheet and cards spring in, numbers roll, and shots hand over with a staggered blur so they never double-expose. Every product shot in the film moves this way.</p>
+  <video src="preview.mp4" controls muted loop playsinline preload="auto" style="width:100%;border-radius:10px;display:block;box-shadow:0 30px 80px rgba(0,0,0,.5)"></video>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 class="sec">Three looks, one film</h2>
+  <div class="looks">
+    <figure><img src="img/S5.jpg" alt=""><figcaption><b>Market at dusk</b>The story. Mumbai market at lamp-light: indigo night, sodium amber, drifting aurora light behind the teal and red awnings from the arrival video, film grain, pixel Clawd and the landing page's own sprites.</figcaption></figure>
+    <figure><img src="img/S16.jpg" alt=""><figcaption><b>Engineering sheet</b>The technology. Isometric drawings on gridded drafting paper with title blocks and leader lines. Cobalt is the technical colour; the vault is a fare gate, the facilitator a porter, the stalls kiosks.</figcaption></figure>
+    <figure><img src="img/S18.jpg" alt=""><figcaption><b>Product stage</b>The real thing. The app, Claude Code and the explorer in macOS windows on a black stage with a violet glow and light beams, the camera zooming into every click. The app keeps its own Season Pass look.</figcaption></figure>
+  </div>
+</div></section>
+
+<main class="band" style="padding-top:0"><div class="in">
+{{ROWS}}
+</div></main>
+
+<section class="band dark"><div class="in">
+  <h2 class="sec">Music and sound cue sheet</h2>
+  <div class="scroll"><table class="cue">
+    <tr><th>Time</th><th>Section</th><th>Music</th><th>Sound effects</th></tr>
+    <tr><td>0:00</td><td>Cold open</td><td>Station ambience, then a harmonium pad on the first downbeat</td><td>Brakes, split-flap ticks, station chime</td></tr>
+    <tr><td>0:14</td><td>Problem</td><td>Drops to a low drone, sparse tabla</td><td>Stamp thunks, a falling tone, coin spill</td></tr>
+    <tr><td>0:34</td><td>Idea</td><td>Lifts to the major key, the tabla groove starts</td><td>One stamp</td></tr>
+    <tr><td>0:48</td><td>What we built</td><td>Plucked marimba arpeggios over the groove</td><td>Pencil scratch per label, three clicks</td></tr>
+    <tr><td>1:16</td><td>Onboarding</td><td>Steady groove, kick added</td><td>Key clicks, ticks, ticket printer</td></tr>
+    <tr><td>2:24</td><td>Under the hood</td><td>Same groove, filtered down for focus</td><td>Tick per hop, nine rising beeps, turnstile clack</td></tr>
+    <tr><td>3:12</td><td>Live run</td><td>Full groove, building to the total</td><td>Coin clink per settled payment</td></tr>
+    <tr><td>3:54</td><td>Safety</td><td>Breakdown, kick only</td><td>Buzzer stabs, a heavy CANCELLED stamp</td></tr>
+    <tr><td>4:18</td><td>Close</td><td>Harmonium theme returns in full</td><td>Train horn tail</td></tr>
+  </table></div>
+  <p style="max-width:80ch;margin:18px 0 0;color:#b9bcc6">Music and effects are made as one piece on one beat grid from the first frame, effects mixed softly under the music. Your ElevenLabs voiceover sits on top, one clip per shot, so a retake never shifts the cuts.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 class="sec">Bonus: 20 second teaser</h2>
+  <p style="max-width:80ch;margin:0 0 18px">The brag-slim cut for X and LinkedIn, made from the same scenes: hook in two seconds, three highlights, punchline. Music only, with captions on screen.</p>
+  <div class="teaser">
+    <div><img src="img/S1.jpg" alt=""><b>0:00 to 0:02.4</b>"Pay per call. Never the wallet."</div>
+    <div><img src="img/S5.jpg" alt=""><b>0:02.4 to 0:04.8</b>"Give your agent a budget, not a wallet."</div>
+    <div><img src="img/S18.jpg" alt=""><b>0:04.8 to 0:09.6</b>One prompt, six stalls paid, at 8x</div>
+    <div><img src="img/S16.jpg" alt=""><b>0:09.6 to 0:12</b>Nine checks on chain</div>
+    <div><img src="img/S23.jpg" alt=""><b>0:12 to 0:14.4</b>PAYEE MISMATCH, CAP, CANCELLED</div>
+    <div><img src="img/S25.jpg" alt=""><b>0:14.4 to 0:19.2</b>npx -y @clawdford/mcp</div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2 class="sec">Before recording</h2>
+  <div class="notes">
+    <p><b>Funds.</b> The owner has 1.2 tUSD8 and 0.14 tQDAY in the wallet plus about 0.69 in the vault, after today's top-up from the deployer. Enough for a dry run, the real run and the deposit on camera.</p>
+    <p><b>Placeholders.</b> Receipt numbers, the 0.3065 total, times and the session number come from the Nov 25 fork run. The final cut uses what the live recording shows, and the voiceover lines get rechecked against it.</p>
+    <p><b>Seller onboarding.</b> On Aevum the /sell check only calls public https addresses, so the sellers server needs a short-lived tunnel for S9. Staking a new stall costs the seller 0.25 of its 0.30 tUSD8.</p>
+    <p><b>Over-cap beat.</b> S22 needs a second pass with a 0.1 per-payment cap, created before recording. Wallet and sell shots are rebuilt in the app's own style until the live capture replaces them.</p>
+  </div>
+</div></section>
+</body>
+</html>
