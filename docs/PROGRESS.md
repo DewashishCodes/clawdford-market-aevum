@@ -4,35 +4,13 @@ Newest first. One entry per phase (see `docs/PHASES.md`).
 
 ## Next session: start here
 
-State on Dec 8 (end of day): everything is built and merged (PRs up to #28). Protocol and the 8 demo stalls are live on Aevum, `@clawdford/mcp@0.1.0` is on npm, the README is done, and the landing page is live at https://clawdford-market.pages.dev (works on phones). **Two jobs left: record the demo video, then submit on DoraHacks.** Work on branch `phase/11-submission`.
+State on Dec 9: everything is built and merged (PRs up to #31). Protocol and the 8 demo stalls are live on Aevum, `@clawdford/mcp@0.1.0` is on npm, the landing page is live at https://clawdford-market.pages.dev, and the demo video is on YouTube (https://youtu.be/j8J37zrDX8c), linked from the README and the landing page. **One job left: submit on DoraHacks.** Work on a fresh branch off `main`.
 
 Deadlines: feature freeze Dec 10, 12:00 IST; DoraHacks submission Dec 11 before 13:30 IST (08:00 UTC), aim for Dec 10; Demo Day Dec 15, 11:30 IST (live 3 to 5 minutes if in the top 5, someone must be available).
 
-### Job 1: demo video (3 to 5 minutes, required)
+Before submitting: in YouTube Studio, unpublish the auto-generated English captions (the film has captions burned in, and YouTube's auto track misspells the name).
 
-Setup, from the repo root (keys in `.env`):
-
-1. Check funds first: `pnpm check-setup` (Nov 26 balances in item 6 below). If tUSD8 is short, record on the fork instead with `pnpm --filter @clawdford/mcp dev-stack` (writes `mcp/dev-mcp.json` and prints the web env line).
-2. Start the stack: `pnpm --filter @clawdford/facilitator start` and `pnpm --filter @clawdford/sellers start`.
-3. Web app as a production build (dev mode pauses to compile each page): stop any `next dev`, then `CHAIN_ID=44005 FACILITATOR_URL=http://127.0.0.1:4020 pnpm --filter @clawdford/web build` and the same env with `start`. Warm `/`, `/market`, `/activity`, `/wallet` with `curl` before recording.
-4. Fresh agent session: sessions 1 and 2 have expired. From `mcp/` run `pnpm owner session --approve` (or create the pass in the owner console on camera, beat 2) and start Claude Code with the printed `aevum-mcp-<id>.json` via `claude --mcp-config`.
-5. Do one dry run of the prompt before recording; reset by creating a new session.
-
-Shot list (PRD section 13, target about 4 minutes):
-
-| Beat | Time | On screen |
-|---|---|---|
-| Hook | 0:00 to 0:30 | Landing page arrival (train, board, Clawd waves) and the line "agents can't pay, and a wallet is dangerous" |
-| Owner console | 0:30 to 1:15 | `/wallet`: gasless deposit, create a pass with caps and a 2 h expiry, copy the session config |
-| One prompt | 1:15 to 2:45 | Claude Code: "Review this NDA and write a risk memo. Budget 1 tUSD8." Split screen with `/activity` filling in: dataset stream, case search, LexModel per token, skill license, judge, human review approved |
-| Shady stall | 2:45 to 3:15 | The agent refuses the Shady stall (payee mismatch) |
-| Over the cap | 3:15 to 3:45 | Ask for something over the per-call cap; the vault rejects it (`PerPaymentCapExceeded`) |
-| Revoke | 3:45 to 4:15 | Hit Revoke in `/wallet`; the next call fails; unused channel funds come back |
-| Close | 4:15 to 4:30 | One explorer link to a real tUSD8 payment, the landing URL, the npm line `npx -y @clawdford/mcp` |
-
-Then: upload to YouTube (unlisted is fine) or Loom, put the link in the README "For judges" table (replace `_link added before submission_`), and keep a local copy. Backup if the live run misbehaves: the recorded runs in `docs/demo-runs/2026-11-25-aevum.md` and `2026-11-25-fork.md` show the same flow with explorer links.
-
-### Job 2: DoraHacks BUIDL (Aevum Builder Challenge #1, track Native AI Assistants)
+### The job: DoraHacks BUIDL (Aevum Builder Challenge #1, track Native AI Assistants)
 
 Form fields (verified, `docs/QDAY_NOTES.md` question 4). Have these ready before opening the form:
 
@@ -40,17 +18,24 @@ Form fields (verified, `docs/QDAY_NOTES.md` question 4). Have these ready before
 - Name: Clawdford Market. One-liner: "AI agents buy AI services per request in tUSD8, on a budget they can never exceed." (the banner line; the landing headline is "Give your agent a budget, not a wallet").
 - Tags: AI agents, payments, x402, MCP, Aevum, QDay.
 - Markdown description: problem, how it works, key features, tech stack, hackathon requirements (Aevum use: addresses, explorer links, deploy block). Draft it from the README sections; save the draft as `docs/dorahacks.md` so it is in the repo.
-- Links: GitHub https://github.com/DewashishCodes/clawdford-market-aevum (required), the video (required), website https://clawdford-market.pages.dev, npm `@clawdford/mcp`.
+- Links: GitHub https://github.com/DewashishCodes/clawdford-market-aevum (required), the video https://youtu.be/j8J37zrDX8c (required), website https://clawdford-market.pages.dev, npm `@clawdford/mcp`.
 - Team info and contact: the owner fills these in on DoraHacks (account and personal details stay with the owner).
 
-After submitting: tick PRD section 14, add a PROGRESS entry with the BUIDL link, mark phase 11 done in `docs/PHASES.md`, merge `phase/11-submission`, and confirm someone is free on Dec 15 at 11:30 IST.
+After submitting: tick PRD section 14, add a PROGRESS entry with the BUIDL link, mark phase 11 done in `docs/PHASES.md`, and confirm someone is free on Dec 15 at 11:30 IST.
 
 ### Reference
 
 5. **Landing page:** `landing/` (D26), Cloudflare Pages project `clawdford-market`. Redeploy: `pnpm --filter @clawdford/landing build` then `npx wrangler pages deploy landing/dist --project-name clawdford-market --branch main`. Optional: a Marathi reader checks "क्लॉडफर्ड मार्केट" on the nameboard and in the landing nav.
 6. **Funds left** (Nov 26, unchanged since): deployer about 1.8 tUSD8 and 0.54 tQDAY; owner 0.2 tUSD8 in wallet plus about 0.69 in the vault, 0.039 tQDAY; seller's 2 tUSD8 is staked and it has earned about 0.3; facilitator about 0.3 tQDAY.
 7. Known polish items, only if time allows before the freeze: stall pages show the local seller endpoint (`http://127.0.0.1:4030/...`); refusal reasons on `/activity` are raw error names (`PerPaymentCapExceeded`); most stalls are unrated. Still open: PRD questions 1 to 3 in `docs/QDAY_NOTES.md`. The SDK e2e stream test failed once in six runs locally (5 second close window); rerun if CI flakes there.
-8. Local only, not committed: `.claude/` holds the Impeccable design skill, its agents and its hooks (`settings.local.json`); `docs/assets/Train_pulling_into_station_2e765ef8.mp4` is the raw arrival video (the page ships a smaller copy).
+8. Local only, not committed: `.claude/` holds the Impeccable design skill, its agents and its hooks (`settings.local.json`). The raw arrival video `docs/assets/Train_pulling_into_station_2e765ef8.mp4` is now committed (the video renderer reads it). Rendered films live in gitignored `video/work/`.
+
+## Demo video (Dec 9)
+
+- 4:26 film, 25 shots, on YouTube: https://youtu.be/j8J37zrDX8c. Three looks: the landing page arrival and a market at dusk for the story, isometric engineering sheets for the internals, the real product (web app, Claude Code, Aevum explorer) for the live run. Figures on screen are from the Nov 25 Aevum run.
+- Pipeline in `video/` (PR #30): `shots.json` is the timeline and script, `frames.html` draws every shot, `render.mjs` renders it with headless Chrome (about 20 min), `build-docs.py` writes `docs/video/script.md` and the storyboard.
+- `finish.py` makes the final cut (about 9 min, `--audio` for sound and captions only in about 25 s): S1 sped up 2x, the ElevenLabs voiceover cut per shot using faster-whisper word times (`transcribe-vo.py`), harmonium and tabla music plus about 150 SFX synthesized in numpy and timed from `frames.html`, music ducked under the voice, captions burned in plus an SRT.
+- README links the video at the top and under For judges; the landing page has a Demo button in the rounded navbar and a "Watch the demo" section near the end that loads YouTube only on click (PR #31, deployed). YouTube thumbnail source: `video/thumbnail.html`.
 
 ## Landing page (Dec 8)
 
