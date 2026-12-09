@@ -21,6 +21,7 @@ Read first: `docs/PROGRESS.md` (top section "Next session: start here"), then `d
 - TypeScript: `pnpm typecheck`, `pnpm test`. Shanghai scan: `pnpm check-shanghai`.
 - Local demo stack on a fork: `pnpm --filter @clawdford/mcp dev-stack` (writes `mcp/dev-mcp.json` for `claude --mcp-config` and prints the env line that starts the web app with a dev wallet). `pnpm --filter @clawdford/mcp call-tool <tool> '<json>'` runs one MCP tool as that agent.
 - No `make` on the Windows dev box; root `package.json` scripts mirror the Makefile.
+- Demo video (from `video/`, outputs in gitignored `video/work/`): `node render.mjs work/film.mp4 30 4` renders the silent film from `frames.html` + `shots.json` (~20 min). `python finish.py` makes `work/film-final.mp4`: S1 sped up 2x, the ElevenLabs `voiceover.mp3` cut per shot, synthesized music and SFX (music ducked under the voice), burned captions plus `work/captions.srt` (~9 min). `python finish.py --audio` rebuilds only the mix and captions (~25 s). If the voiceover is regenerated, run `python transcribe-vo.py voiceover.mp3 work/vo-words.json` and update `FIRSTS` in `finish.py`. Script and timecodes: `docs/video/script.md`.
 
 ## Gotchas
 
@@ -34,4 +35,5 @@ Read first: `docs/PROGRESS.md` (top section "Next session: start here"), then `d
 - `node:sqlite` is loaded with `createRequire` because vitest 2 can't resolve it as an import (see `shortcut:` comments).
 - Web design is "Season Pass" (D24): tokens and shared classes (`.card`, `.btn`, `.btn-dark`, `.sign`, `.track`) in `web/app/globals.css`, light only (`dark:` needs a `.dark` class that is never set). Reuse `Nameboard`, `PageTitle`, `Badge`, `Bar` (`components/ui.tsx`), `FareChart` and `Loader` instead of new styles. `PRODUCT.md` is the product context for design work.
 - The web dev server is slow on this box (first compile of a route takes seconds, the indexer reads all events on a cold start); warm pages with `curl` before checking in Chrome, and use `next build` + `next start` for recordings.
+- `finish.py` SFX times are copied by hand from `frames.html` (`data-in`, `data-lines`, cursor click lists); change one, update the other. Don't cast renders to the TV unless asked.
 - The x402 envelope is v2 but our payloads are vault messages (D11); streams are pay as you go (D12); the facilitator pays sellers' gas (D13); agent cards come from the identity's on-chain URI (D14).
